@@ -336,6 +336,34 @@ details.more{margin-top:10px}details.more .bar{flex-direction:row;align-items:ce
 .side-foot button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}.side-foot b{color:#fff}
 .mob-only{display:none}@media (max-width:820px){.mob-only{display:inline-block}}
 body.ro button.p[data-act],body.ro .oact{display:none}
+
+/* v13: painel em quadro, menu compacto, perfil no topo */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-bottom:12px}.kpi{padding:9px 12px}.kpi b{font-size:18px}.kpi span{font-size:11.5px;line-height:1.25}
+.dg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.dg .card{margin:0;padding:12px 14px;min-width:0}.dg .card h3{margin:0 0 6px;font-size:13.5px}.dg .hint{font-weight:400;font-size:11.5px}.dg .hint a{color:var(--pri);font-weight:600}
+.dg .s7{grid-column:span 7}.dg .s5{grid-column:span 5}.dg .s12{grid-column:1/-1}
+@media (max-width:1100px){.dg .s7,.dg .s5{grid-column:1/-1}}
+.dg .vb{height:100px;padding-top:2px}
+.dg .hb{grid-template-columns:minmax(0,46%) 1fr auto;gap:8px;padding:2px 0;font-size:12.5px}
+.dg .hb .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.dg .hb .tr{height:9px}
+.vei2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media (max-width:760px){.vei2{grid-template-columns:1fr}}
+.pw{overflow-x:auto}.pt{width:100%;border-collapse:collapse;font-size:12.5px}.pt th,.pt td{padding:5px 10px;text-align:left;border-top:1px solid var(--line);white-space:nowrap}.pt th{border-top:0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.pt td.sc{max-width:300px;overflow:hidden;text-overflow:ellipsis}.pt th:last-child,.pt td:last-child{text-align:right}.pt a{color:var(--pri)}
+@media (min-width:821px){
+.brand{padding:0 6px 10px;margin-bottom:2px;font-size:13.5px}.brand small{font-size:11px}
+.brand .logo{max-width:100px;padding:4px 6px;margin-bottom:6px}
+.navl{padding:clamp(6px,1.5vh,13px) 12px 3px;font-size:10px}
+aside a{padding:clamp(5px,.95vh,8px) 12px;font-size:13.5px}aside a .ic{width:16px;height:16px;margin-right:10px}
+aside{overflow-y:auto;scrollbar-width:none}aside::-webkit-scrollbar{display:none}
+}
+.pf{position:relative;margin-left:auto}
+.pfb{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 4px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.pfb:hover{background:var(--hov)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--priT);display:grid;place-items:center;font-weight:700;font-size:12px}
+.topbar .pfn{display:flex;flex-direction:column;text-align:left;line-height:1.15}.topbar .pfn b{font-size:12.5px}.topbar .pfn small{font-size:11px}
+.pfm{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,30,20,.18);padding:10px;z-index:30}.pfm[hidden]{display:none}
+.pfi{display:flex;flex-direction:column;gap:2px;padding:2px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:8px;font-size:12px;color:var(--mut)}.topbar .pfi b{font-size:13px;color:var(--ink)}
+.pfm>button{width:100%;padding:6px}
+@media (max-width:820px){.pfn,.pfb svg{display:none}.pfb{padding:3px}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
 <div class="app" id="app"></div><div id="modal"></div><div id="toast"></div><div id="print"></div><div id="lb"></div>
 <script>
@@ -731,10 +759,11 @@ function painelFill(){const per=ui.f1;const L=S.os.filter(o=>(!per||(o.abertura|
   bySt=STATS.map(s=>[s,L.filter(r=>r.s===s).length]);
  const parados=par.sort((a,b)=>dias(b.o)-dias(a.o));
  $("#pn").innerHTML=semaf(V)+`<div class="kpis"><div class="kpi"><b>${L.length}</b><span>OS no período${L.length-V.length?" · "+(L.length-V.length)+" cancelada(s)":""}</span></div><div class="kpi"><b>${money(tg)}</b><span>Gasto total</span></div><div class="kpi"><b>${money(pago)}</b><span>Pago · falta pagar ${money(tg-pago)}</span></div><div class="kpi"><b>${ab.length}</b><span>OS em aberto (não pagas)</span></div><div class="kpi"><b>${par.length}</b><span>Veículos parados agora</span></div><div class="kpi"><b>${md?md.toLocaleString("pt-BR",{maximumFractionDigits:1}):"–"}</b><span>Média de dias parado (OS concluídas)</span></div><div class="kpi"><b>${nv}</b><span>Veículos atendidos · média ${money(nv?tg/nv:0)}</span></div></div>
- <div class="card"><h3>Gasto por mês de abertura da OS</h3>${V.length?vb:empty("Sem dados no período.")}</div>
- <div class="grid2"><div class="card"><h3>Gasto por secretaria</h3>${hbars(bySec,short)}</div>
- <div class="card"><h3>Veículos que mais gastaram</h3>${hbars(byVei,short,"hist")}<p class="mut" style="font-size:12px;margin:8px 0 0">Clique na placa para ver o histórico.</p></div><div class="card"><h3>OS por situação</h3>${hbars(bySt,n=>n)}</div>
- <div class="card"><h3>Parados há mais tempo</h3>${parados.length?`<div class="pks">${parados.slice(0,5).map(r=>`<div class="pkd"><div class="l1"><span class="num">${e(r.o.num)}</span>${r.o.placa?`<a href="#" data-act="hist" data-id="${e(r.o.placa)}"><b>${e(r.o.placa)}</b></a>`:'<span class="mut">sem placa</span>'}<b class="dd">${dias(r.o)} dias</b></div><div class="l2"><span class="mut sc" title="${e(r.v.sec||"")}">${e(r.v.sec||"")}</span>${pill(r.o)}</div></div>`).join("")}</div>${parados.length>5?`<p class="mut" style="font-size:12px;margin:10px 0 0">Mostrando 5 de ${par.length}. <a href="#os" style="color:var(--pri);font-weight:600">Ver todas as OS</a></p>`:""}`:empty("Nenhum veículo parado.")}</div></div>
+ <div class="dg"><div class="card s7"><h3>Gasto por mês de abertura da OS</h3>${V.length?vb:empty("Sem dados no período.")}</div>
+ <div class="card s5"><h3>OS por situação</h3>${hbars(bySt,n=>n)}</div>
+ <div class="card s5"><h3>Gasto por secretaria</h3>${hbars(bySec,short)}</div>
+ <div class="card s7"><h3>Veículos que mais gastaram <span class="mut hint">· clique na placa para ver o histórico</span></h3><div class="vei2"><div>${hbars(byVei.slice(0,5),short,"hist")}</div>${byVei.length>5?`<div>${hbars(byVei.slice(5),short,"hist")}</div>`:""}</div></div>
+ <div class="card s12"><h3>Parados há mais tempo${parados.length>6?` <span class="mut hint">· 6 de ${par.length} · <a href="#os">ver todas as OS</a></span>`:""}</h3>${parados.length?`<div class="pw"><table class="pt"><tr><th>OS</th><th>Veículo</th><th>Secretaria</th><th>Situação</th><th>Parado há</th></tr>${parados.slice(0,6).map(r=>`<tr><td><span class="num">${e(r.o.num)}</span></td><td>${r.o.placa?`<a href="#" data-act="hist" data-id="${e(r.o.placa)}"><b>${e(r.o.placa)}</b></a>`:'<span class="mut">sem placa</span>'}</td><td class="sc" title="${e(r.v.sec||"")}">${e(r.v.sec||"")}</td><td>${pill(r.o)}</td><td><b>${dias(r.o)} dias</b></td></tr>`).join("")}</table></div>`:empty("Nenhum veículo parado.")}</div></div>
  <p class="mut" style="font-size:12px">Gasto = valor da NF; quando ainda não há NF, usa o total aplicado. OS canceladas não entram nos valores.</p>`}
 
 /* ---------- HISTÓRICO POR VEÍCULO ---------- */
@@ -827,7 +856,7 @@ const NAV=[["painel","Painel"],["os","Ordens de serviço"],["termos","Termos"],[
 const NG={os:"Operação",frota:"Frota",cadastros:"Sistema"};NAV.push(["admin","Administração"]);
 function bkBanner(){const h=hoje(),d=S.ultBk?Math.round((new Date(h)-new Date(S.ultBk))/864e5):null;if(ui.v==="backup"||S.bkAdiado===h||(d!==null&&d<=30))return"";
  return`<div class="bkb" role="alert"><span><b>${d===null?"Você ainda não baixou nenhum backup.":"O último backup baixado foi há "+d+" dias ("+fd(S.ultBk)+")."}</b> Os dados ficam só neste navegador: se o histórico for limpo ou o computador der problema, as OS e as fotos se perdem. Baixe uma cópia e guarde fora do computador.</span><button class="p" data-act="bk">⬇ Baixar backup agora</button><button data-act="gobk">Ver backups</button><button data-act="bkx">Lembrar amanhã</button></div>`}
-function render(){applyListas();$("#app").innerHTML=`<aside><div class="brand"><div class="logo"><img src="${LOGO}" alt="Prefeitura Municipal de Caaporã"></div>DMF · Caaporã/PB<small>Controle de manutenção da frota</small></div>${NAV.filter(n=>n[0]!=="admin"||ROLE()==="admin").map(n=>(NG[n[0]]?`<div class="navl">${NG[n[0]]}</div>`:"")+`<a href="#${n[0]}" class="${ui.v===n[0]?"on":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n[0]]}</svg>${n[1]}${n[0]==="admin"&&ADMPEND()?`<em class="bdg">${ADMPEND()}</em>`:""}</a>`).join("")}${footHtml()}</aside><div class="mw"><header class="topbar"><span class="tl"><img src="${LOGO}" alt=""></span><div><b>${e(S.cfg.diretoria||"Diretoria de Manutenção da Frota")}</b><small>${e(S.cfg.orgao||"Prefeitura Municipal de Caaporã")} · Controle de manutenção da frota</small></div><button class="s mob-only" data-act="sair" style="margin-left:auto">Sair</button></header><main>${admBanner()}${VIEWS[ui.v]()}</main></div>`;if(FILL[ui.v])FILL[ui.v]();
+function render(){applyListas();$("#app").innerHTML=`<aside><div class="brand"><div class="logo"><img src="${LOGO}" alt="Prefeitura Municipal de Caaporã"></div>DMF · Caaporã/PB<small>Controle de manutenção da frota</small></div>${NAV.filter(n=>n[0]!=="admin"||ROLE()==="admin").map(n=>(NG[n[0]]?`<div class="navl">${NG[n[0]]}</div>`:"")+`<a href="#${n[0]}" class="${ui.v===n[0]?"on":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n[0]]}</svg>${n[1]}${n[0]==="admin"&&ADMPEND()?`<em class="bdg">${ADMPEND()}</em>`:""}</a>`).join("")}</aside><div class="mw"><header class="topbar"><span class="tl"><img src="${LOGO}" alt=""></span><div><b>${e(S.cfg.diretoria||"Diretoria de Manutenção da Frota")}</b><small>${e(S.cfg.orgao||"Prefeitura Municipal de Caaporã")} · Controle de manutenção da frota</small></div>${profHtml()}</header><main>${admBanner()}${VIEWS[ui.v]()}</main></div>`;if(FILL[ui.v])FILL[ui.v]();
  if(ui.v==="cadastros"&&ui.tab==="config")$("#cf").onsubmit=ev=>{ev.preventDefault();const d=collect(ev.target);saveListas(d);S.secs=d.secs.split("\n").map(s=>s.trim()).filter(Boolean);delete d.secs;d.ano=+d.ano||S.cfg.ano;Object.assign(S.cfg,d);save();render();toast("Configurações salvas.")}}
 function route(){let h=(location.hash||"#painel").slice(1);if(h==="inicio")h="painel";{const OM={empenhos:"emp",enviados:"env",recebidos:"rec",oficios:ui.otab||"emp"};if(OM[h]){ui.otab=OM[h];h="oficios"}}if(h==="cartoes"){ui.ttab="cartoes";h="termos"}else if(h==="termos")ui.ttab="entrega";else if(TABS.some(t=>t[0]===h)){ui.tab=h;h="cadastros"}else if(h==="cadastros"&&!ui.tab)ui.tab="cred";ui.v=["painel","os","termos","oficios","frota","antes","cadastros","backup","admin"].includes(h)&&(h!=="admin"||ROLE()==="admin")?h:"painel";ui.q=ui.f1=ui.f2="";render()}
 /* ---------- backup / exportação ---------- */
@@ -1013,12 +1042,16 @@ const SB_URL="https://bpersdgzmkuemklluvpw.supabase.co",SB_KEY="eyJhbGciOiJIUzI1
 let sb=null,ME=null,PROF=null,SV=0,CAN=false,STAT="",ADM=[],PT=null,PUSHING=false,PEND=false;
 const FB=()=>sb.storage.from("arquivos"),ROLE=()=>PROF?PROF.cargo:"";
 const CARGOS={pendente:"Sem acesso",consulta:"Consulta (só visualiza)",operador:"Operador (visualiza e edita)",admin:"Administrador"};
-const RO=["close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","recarregar"];
+const RO=["close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","pfm","recarregar"];
 const podeAct=a=>{const r=ROLE();if(r==="admin")return true;if(r==="operador"){if(["rs","rz"].includes(a)){toast("Só o administrador pode importar dados.");return false}return true}if(RO.includes(a))return true;toast("Seu acesso é só de consulta.");return false};
 const setSt=s=>{STAT=s;const el=$("#sbst");if(el)el.textContent=s};
 const footHtml=()=>`<div class="side-foot"><b>${e(PROF.nome||ME.email)}</b><br><span>${e(CARGOS[PROF.cargo])}</span><br><span id="sbst">${e(STAT||"Conectado ao banco")}</span><br><button class="s" data-act="sair" style="margin-top:6px">Sair</button></div>`;
+ACT.pfm=()=>{const m=document.querySelector(".pfm");if(m)m.hidden=!m.hidden};
 const ADMPEND=()=>ADM.filter(p=>p.cargo==="pendente").length;
 const admBanner=()=>{if(ROLE()!=="admin"||ui.v==="admin"||!ADMPEND())return"";const n=ADM.filter(p=>p.cargo==="pendente");return`<div class="bkb"><span><b>${n.length} pessoa(s) aguardando liberação de acesso:</b> ${n.map(p=>e(p.nome||p.email)).join(", ")}</span><button class="p" data-act="goadm">Ver agora</button></div>`};
+const ini=n=>(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const profHtml=()=>`<div class="pf"><button type="button" class="pfb" data-act="pfm" aria-label="Perfil"><span class="av">${e(ini(PROF.nome||ME.email))}</span><span class="pfn"><b>${e(PROF.nome||ME.email)}</b><small>${e(CARGOS[PROF.cargo].split(" (")[0])}</small></span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="pfm" hidden><div class="pfi"><b>${e(PROF.nome||"")}</b><span>${e(ME.email)}</span><span id="sbst">${e(STAT||"Conectado ao banco")}</span></div><button type="button" data-act="sair">Sair</button></div></div>`;
+document.addEventListener("click",ev=>{const m=document.querySelector(".pfm");if(m&&!ev.target.closest(".pf"))m.hidden=true});
 function cloudSave(){if(!CAN)return;PEND=true;clearTimeout(PT);PT=setTimeout(push,500)}
 async function push(){if(PUSHING){PT=setTimeout(push,400);return}if(!PEND)return;PEND=false;PUSHING=true;
  try{const q=sb.from("app_state"),r=SV===0?await q.insert({id:1,data:S,version:1,atualizado_por:ME.email}).select("version"):await q.update({data:S,version:SV+1,atualizado_em:new Date().toISOString(),atualizado_por:ME.email}).eq("id",1).eq("version",SV).select("version");
