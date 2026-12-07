@@ -372,6 +372,18 @@ aside{overflow-y:auto;scrollbar-width:none}aside::-webkit-scrollbar{display:none
 .dg:has(input[value="SUBSTITUIR"]:checked){background:rgba(185,28,28,.11)}
 .dg:has(input[value="N/A"]:checked){background:rgba(100,116,139,.09)}
 .dg .chips span{min-width:74px;text-align:center}
+
+/* v15: cards de ofícios menores e várias páginas */
+.ofg{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px}
+.ofc{padding:8px;gap:5px;border-radius:12px}
+.oft{flex-direction:column;align-items:stretch;gap:0}.oft b{font-size:12px}.oft span{font-size:12.5px}
+.ofs{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ofp{position:relative;border-radius:6px}.ofn{position:absolute;right:5px;bottom:5px;background:rgba(15,40,28,.82);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px}
+.ofc .pill{font-size:11px;padding:2px 8px}
+.ofa{display:grid;grid-template-columns:1fr 1fr;gap:4px}.ofa .sg{grid-column:1/-1}.ofa button{padding:4px 6px;font-size:11.5px}
+.ofh h3{font-size:16px}.ofm{margin-bottom:20px}
+.ofx{display:grid;gap:4px;margin-top:6px;font-size:12.5px}.ofx label{display:flex;gap:6px;align-items:center}
+.ofvw{display:grid;gap:14px}.ofpg img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}.ofpt{font-size:12.5px;color:var(--mut);margin-bottom:4px}.ofpt a{color:var(--pri);font-weight:600}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
 <div class="app" id="app"></div><div id="modal"></div><div id="toast"></div><div id="print"></div><div id="lb"></div>
 <script>
@@ -1010,7 +1022,9 @@ ICO.oficios='<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>';HI["Ofícios"]="oficios";
 const MESX=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const mesNome=k=>k?MESX[+k.slice(5,7)-1]+" de "+k.slice(0,4):"Sem data";
 const ofList=k=>(S.ofic=S.ofic||[]).filter(r=>r.kind===k);
-const ofFileIds=()=>(S.ofic||[]).flatMap(r=>[r.file,r.thumb].filter(Boolean));
+const ofFiles=r=>r.files||(r.file?[{file:r.file,thumb:r.thumb,mime:r.mime,nome:r.nome}]:[]);
+const ofFileIds=()=>(S.ofic||[]).flatMap(r=>ofFiles(r).flatMap(f=>[f.file,f.thumb].filter(Boolean)));
+async function hidrataFull(){for(const im of document.querySelectorAll("img[data-full]")){const d=await fget(im.dataset.full);if(d)im.src=d}}
 const d2b=u=>{const[h,b]=u.split(","),m=h.match(/:(.*?);/)[1],s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m})};
 const rdURL=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
 const imgFrom=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u});
@@ -1025,32 +1039,36 @@ const ofTit={emp:"pré-empenho",env:"ofício enviado",rec:"ofício recebido"};
 VIEWS.oficios=()=>{const k=ui.otab||"emp",tabs=`<div class="tabs">${Object.keys(OTABS).map(z=>`<a href="#${OTABS[z][1]}" class="${z===k?"on":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[z==="emp"?"termos":"oficios"]}</svg>${OTABS[z][0]}<em>${ofList(z).length}</em></a>`).join("")}</div>`,
  sub={emp:"Um pré-empenho por secretaria em cada mês. Anexe o arquivo assinado que a secretaria devolveu e marque como assinado.",env:"Ofícios que a DMF enviou. Anexe a foto ou o PDF para consultar depois.",rec:"Ofícios que a DMF recebeu. Anexe a foto ou o PDF para consultar depois."}[k];
  return head("Ofícios",sub,`<button data-act="ofn" class="p">+ ${k==="emp"?"Enviar pré-empenho":k==="env"?"Registrar ofício enviado":"Registrar ofício recebido"}</button>`)+tabs+`<div class="bar">${srch(k==="emp"?"Buscar por secretaria ou nº…":"Buscar por nº, destinatário/remetente, assunto…")}${k==="emp"?sel("f1","Todas as situações",["Assinados","Aguardando assinatura"])+sel("f2","Todas as secretarias",S.secs):""}</div><div id="ofl"></div>`};
-const ofCard=r=>{const emp=r.kind==="emp";return`<article class="ofc${r.ass?" ok":""}"><div class="oft"><b title="${e(emp?r.sec:r.parte)}">${e(emp?r.sec:(r.parte||"(sem nome)"))}</b><span>${emp?money(r.valor):e(fd(r.data))}</span></div>${emp?(r.num?`<div class="ofs"><span class="num">${e(r.num)}</span></div>`:""):`<div class="ofs">${r.num?`<span class="num">${e(r.num)}</span> · `:""}${e(r.assunto)}</div>`}<div class="ofp" data-act="ofv" data-id="${e(r.id)}" title="Clique para ampliar">${r.thumb?`<img data-fid="${e(r.thumb)}" alt="">`:`<div class="ofe">${r.file?"PDF anexado (sem miniatura). Clique para abrir.":"Sem arquivo anexado"}</div>`}</div>${emp?`<div>${r.ass?`<span class="pill ok">✓ Assinado${r.dAss?" em "+e(fd(r.dAss)):""}</span>`:`<span class="pill wait">Aguardando assinatura</span>`}</div>`:""}<div class="ofa">${emp?btn("ofa",r.id,r.ass?"Desmarcar":"✓ Marcar assinado",r.ass?"":"p"):""}${btn("ofe",r.id,"Editar")}${btn("ofd",r.id,"Excluir","d")}</div></article>`};
+const ofCard=r=>{const emp=r.kind==="emp",F=ofFiles(r),th=F.find(f=>f.thumb),sub=emp?(r.num||""):[r.num,r.assunto].filter(Boolean).join(" · ");return`<article class="ofc${r.ass?" ok":""}"><div class="oft"><b title="${e(emp?r.sec:r.parte)}">${e(emp?r.sec:(r.parte||"(sem nome)"))}</b><span>${emp?money(r.valor):e(fd(r.data))}</span></div>${sub?`<div class="ofs" title="${e(sub)}">${e(sub)}</div>`:""}<div class="ofp" data-act="ofv" data-id="${e(r.id)}" title="Clique para ampliar">${th?`<img data-fid="${e(th.thumb)}" alt="">`:`<div class="ofe">${F.length?"PDF anexado (sem miniatura)":"Sem arquivo"}</div>`}${F.length>1?`<span class="ofn">${F.length} págs</span>`:""}</div>${emp?`<div>${r.ass?`<span class="pill ok">✓ Assinado${r.dAss?" · "+e(fd(r.dAss)):""}</span>`:`<span class="pill wait">Aguardando assinatura</span>`}</div>`:""}<div class="ofa">${emp?btn("ofa",r.id,r.ass?"Desmarcar":"✓ Marcar assinado",r.ass?"sg":"p sg"):""}${btn("ofe",r.id,"Editar")}${btn("ofd",r.id,"Excluir","d")}</div></article>`};
 function ofFill(){const k=ui.otab||"emp",el=$("#ofl");if(!el)return;
- const L=ofList(k).filter(r=>hit(ui.q,r.sec,r.num,r.parte,r.assunto,r.nome)&&(!ui.f1||(ui.f1==="Assinados")===!!r.ass)&&(!ui.f2||r.sec===ui.f2)).sort((a,b)=>(b.mes||"").localeCompare(a.mes||"")||(a.sec||a.parte||"").localeCompare(b.sec||b.parte||""));
+ const L=ofList(k).filter(r=>hit(ui.q,r.sec,r.num,r.parte,r.assunto,ofFiles(r).map(f=>f.nome).join(" "))&&(!ui.f1||(ui.f1==="Assinados")===!!r.ass)&&(!ui.f2||r.sec===ui.f2)).sort((a,b)=>(b.mes||"").localeCompare(a.mes||"")||(a.sec||a.parte||"").localeCompare(b.sec||b.parte||""));
  if(!L.length){el.innerHTML=empty(ofList(k).length?"Nada encontrado com esse filtro.":"Nenhum registro ainda. Use o botão acima para adicionar.");return}
  const g={};L.forEach(r=>(g[r.mes||""]=g[r.mes||""]||[]).push(r));
  el.innerHTML=Object.keys(g).sort().reverse().map(m=>{const A=g[m],as=A.filter(r=>r.ass).length,tv=A.reduce((s,r)=>s+(+r.valor||0),0);return`<section class="ofm"><div class="ofh"><h3>${e(mesNome(m))}</h3><span class="mut">${k==="emp"?`${A.length} pré-empenho(s) · <b>${as}</b> assinado(s) · ${A.length-as} pendente(s) · ${money(tv)}`:`${A.length} ofício(s)`}</span></div><div class="ofg">${A.map(ofCard).join("")}</div></section>`}).join("");hidrata()}
 FILL.oficios=ofFill;
-function ofForm(r0){const k=r0.kind||ui.otab||"emp",n=!r0.id,emp=k==="emp",r=Object.assign({mes:hoje().slice(0,7),data:hoje(),sec:S.secs[0]||"",parte:"",num:"",assunto:"",valor:""},r0);
- const body=fs(emp?"Pré-empenho":k==="env"?"Ofício enviado":"Ofício recebido",(emp?fld("sec","Secretaria",r.sec,{t:"sel",opts:S.secs,w:"w6"})+fld("mes","Mês de referência",r.mes,{t:"month",w:"w3",a:"required"})+fld("valor","Valor (R$)",r.valor,{t:"number",w:"w3",a:'step="0.01" min="0"'})+fld("num","Nº do pré-empenho (opcional)",r.num,{w:"w12"}):fld("num","Nº do ofício",r.num,{w:"w4"})+fld("data","Data",r.data,{t:"date",w:"w4",a:"required"})+fld("parte",k==="env"?"Destinatário":"Remetente",r.parte,{w:"w4",a:"required"})+fld("assunto","Assunto",r.assunto,{w:"w12"}))+`<label class="f w12"><span>Arquivo (foto, print ou PDF)${r.file?" · já anexado: "+e(r.nome)+". Escolha outro só se quiser substituir.":""}</span><input type="file" name="arq" accept="image/*,application/pdf"></label>`);
- modal((n?"Novo ":"Editar ")+ofTit[k],body,d=>{const fl=$("#mf").elements.arq.files[0];
+function ofForm(r0){const k=r0.kind||ui.otab||"emp",n=!r0.id,emp=k==="emp",r=Object.assign({mes:hoje().slice(0,7),data:hoje(),sec:S.secs[0]||"",parte:"",num:"",assunto:"",valor:""},r0),ex=n?[]:ofFiles(r0);
+ const body=fs(emp?"Pré-empenho":k==="env"?"Ofício enviado":"Ofício recebido",(emp?fld("sec","Secretaria",r.sec,{t:"sel",opts:S.secs,w:"w6"})+fld("mes","Mês de referência",r.mes,{t:"month",w:"w3",a:"required"})+fld("valor","Valor (R$)",r.valor,{t:"number",w:"w3",a:'step="0.01" min="0"'})+fld("num","Nº do pré-empenho (opcional)",r.num,{w:"w12"}):fld("num","Nº do ofício",r.num,{w:"w4"})+fld("data","Data",r.data,{t:"date",w:"w4",a:"required"})+fld("parte",k==="env"?"Destinatário":"Remetente",r.parte,{w:"w4",a:"required"})+fld("assunto","Assunto",r.assunto,{w:"w12"}))+`<div class="f w12"><span>Arquivos (foto, print ou PDF). Escolha várias páginas de uma vez, na ordem certa.${ex.length?" Os novos entram depois das páginas que já estão anexadas.":""}</span><input type="file" name="arq" accept="image/*,application/pdf" multiple>${ex.length?`<div class="ofx">${ex.map((f,i)=>`<label><input type="checkbox" data-rm="${i}"> Remover página ${i+1}: ${e(f.nome||"arquivo")}</label>`).join("")}</div>`:""}</div>`);
+ modal((n?"Novo ":"Editar ")+ofTit[k],body,d=>{const fl=[...$("#mf").elements.arq.files],rm=[...document.querySelectorAll("#mf input[data-rm]:checked")].map(x=>+x.dataset.rm).sort((a,b)=>b-a);
   (async()=>{const rec=n?{id:uid(),kind:k}:r0;
    if(emp)Object.assign(rec,{sec:d.sec,mes:d.mes,valor:d.valor,num:d.num});else Object.assign(rec,{num:d.num,data:d.data,mes:(d.data||"").slice(0,7),parte:d.parte,assunto:d.assunto});
-   if(fl){toast("Processando arquivo…");try{const x=await ofProc(fl);if(rec.file){fdel(rec.file);fdel(rec.thumb)}rec.file="of"+uid();rec.thumb=x.thumb?"ot"+uid():"";rec.mime=x.mime;rec.nome=fl.name;await fput(rec.file,x.data);if(rec.thumb)await fput(rec.thumb,x.thumb);if(!x.thumb&&x.mime==="application/pdf")toast("PDF salvo, mas a miniatura precisa de internet. Edite e anexe de novo quando estiver online.")}catch(x){toast("Não consegui ler esse arquivo. Tente foto (JPG/PNG) ou PDF.");if(n)return}}
-   if(n)S.ofic.unshift(rec);save();render();if(fl&&!$("#toast").textContent.startsWith("PDF salvo"))toast("Salvo.")})();return true});}
+   const F=ofFiles(rec).slice();let warn=false;
+   rm.forEach(i=>{const f=F.splice(i,1)[0];if(f){fdel(f.file);fdel(f.thumb)}});
+   if(fl.length){toast("Processando "+fl.length+" arquivo(s)…");for(const f of fl){try{const x=await ofProc(f),o={file:"of"+uid(),thumb:x.thumb?"ot"+uid():"",mime:x.mime,nome:f.name};await fput(o.file,x.data);if(o.thumb)await fput(o.thumb,x.thumb);else if(x.mime==="application/pdf")warn=true;F.push(o)}catch(x){toast("Não consegui ler "+f.name+". Use foto (JPG/PNG) ou PDF.")}}}
+   rec.files=F;delete rec.file;delete rec.thumb;delete rec.mime;delete rec.nome;
+   if(n)S.ofic.unshift(rec);save();render();toast(warn?"Salvo, mas a miniatura do PDF precisa de internet. Edite e anexe de novo online.":"Salvo.")})();return true})}
 Object.assign(ACT,{ofn:()=>ofForm({kind:ui.otab||"emp"}),ofe:id=>ofForm(S.ofic.find(r=>r.id===id)),
  ofa:id=>{const r=S.ofic.find(x=>x.id===id);r.ass=!r.ass;r.dAss=r.ass?hoje():"";save();ofFill();toast(r.ass?"Marcado como assinado.":"Assinatura desmarcada.")},
- ofd:id=>ask("Excluir este registro e o arquivo anexado?",()=>{const r=S.ofic.find(x=>x.id===id);fdel(r.file);fdel(r.thumb);S.ofic=S.ofic.filter(x=>x.id!==id);save();render()}),
- ofv:async id=>{const r=S.ofic.find(x=>x.id===id);if(!r||!r.file)return toast("Sem arquivo anexado.");const d=await fget(r.file);if(!d)return toast("Arquivo não encontrado neste navegador.");
-  if(r.mime==="application/pdf"){const a=document.createElement("a");a.href=URL.createObjectURL(d2b(d));a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}else lb(d)}});
+ ofd:id=>ask("Excluir este registro e todos os arquivos anexados?",()=>{const r=S.ofic.find(x=>x.id===id);ofFiles(r).forEach(f=>{fdel(f.file);fdel(f.thumb)});S.ofic=S.ofic.filter(x=>x.id!==id);save();render()}),
+ ofv:id=>{const r=S.ofic.find(x=>x.id===id),F=r?ofFiles(r):[];if(!F.length)return toast("Sem arquivo anexado.");
+  modal(e((r.kind==="emp"?r.sec:r.parte)||"Documento"),`<div class="ofvw">${F.map((f,i)=>{const pdf=f.mime==="application/pdf";return`<div class="ofpg"><div class="ofpt">Página ${i+1} de ${F.length}${pdf?` · <a href="#" data-act="ofp" data-id="${e(r.id)}|${i}">Abrir PDF completo</a>`:""}</div>${pdf&&!f.thumb?'<div class="ofe">PDF sem miniatura. Use o link acima.</div>':`<img data-full="${e(pdf?f.thumb:f.file)}" alt="">`}</div>`}).join("")}</div>`,null,{nosave:1,xl:1});hidrataFull()},
+ ofp:async k=>{const[id,i]=k.split("|"),r=S.ofic.find(x=>x.id===id),f=r&&ofFiles(r)[+i];if(!f)return;const d=await fget(f.file);if(!d)return toast("Arquivo não encontrado.");const a=document.createElement("a");a.href=URL.createObjectURL(d2b(d));a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}});
 
 /* ---------- NUVEM: login, cargos e banco (Supabase) ---------- */
 const SB_URL="https://bpersdgzmkuemklluvpw.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJwZXJzZGd6bWt1ZW1rbGx1dnB3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MDI3MjYsImV4cCI6MjExMjE3ODcyNn0.cIQvGu_4Jk0CLMveAVclNzY1-9XsU4Aod5zxWZqY40I",REC=/type=recovery/.test(location.hash);
 let sb=null,ME=null,PROF=null,SV=0,CAN=false,STAT="",ADM=[],PT=null,PUSHING=false,PEND=false;
 const FB=()=>sb.storage.from("arquivos"),ROLE=()=>PROF?PROF.cargo:"";
 const CARGOS={pendente:"Sem acesso",consulta:"Consulta (só visualiza)",operador:"Operador (visualiza e edita)",admin:"Administrador"};
-const RO=["close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","pfm","recarregar"];
+const RO=["close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","pfm","ofp","recarregar"];
 const podeAct=a=>{const r=ROLE();if(r==="admin")return true;if(r==="operador"){if(["rs","rz"].includes(a)){toast("Só o administrador pode importar dados.");return false}return true}if(RO.includes(a))return true;toast("Seu acesso é só de consulta.");return false};
 const setSt=s=>{STAT=s;const el=$("#sbst");if(el)el.textContent=s};
 const footHtml=()=>`<div class="side-foot"><b>${e(PROF.nome||ME.email)}</b><br><span>${e(CARGOS[PROF.cargo])}</span><br><span id="sbst">${e(STAT||"Conectado ao banco")}</span><br><button class="s" data-act="sair" style="margin-top:6px">Sair</button></div>`;
