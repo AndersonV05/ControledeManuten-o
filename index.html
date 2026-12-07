@@ -1069,7 +1069,8 @@ let POLL=false;function startPoll(){if(POLL)return;POLL=true;const mo=()=>$("#mo
    if(!PEND&&!PUSHING){const s=await sb.from("app_state").select("version").eq("id",1).maybeSingle();if(s.data&&s.data.version>SV&&!mo()){await loadState();render()}}}catch(x){}},30000);
  setInterval(()=>{if(sb&&PROF&&PROF.cargo!=="pendente")sb.rpc("registrar_acesso")},12e4)}
 async function boot(){if(!window.supabase){cardAuth('<p class="mut" style="margin:18px 0">Não consegui carregar o sistema de login. Verifique a internet e recarregue a página.</p>');return}
- sb=supabase.createClient(SB_URL,SB_KEY);
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
+ sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"dmf-login",storage:window.localStorage}});
  sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"){ME=PROF=null;CAN=false;authScreen()}});
  const{data}=await sb.auth.getSession();
  if(!data.session){authScreen();return}
