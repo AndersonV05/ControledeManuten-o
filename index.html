@@ -423,6 +423,25 @@ aside{overflow-y:auto;scrollbar-width:none}aside::-webkit-scrollbar{display:none
 .t.osc tbody.og.z0{background:var(--t0);--sc:var(--b0)}
 .t.osc tbody.og.z1{background:var(--t1);--sc:var(--b1)}
 .t.osc tbody.og>tr.odet>td{background:transparent}
+/* v13: menu lateral profissional e recolhível */
+aside .bm{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#16a34a,#0f7a37);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+aside .brand{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;color:#fff;font-weight:700;line-height:1.2}
+aside .bt small{display:block;font-weight:400;font-size:11px;color:var(--sideT);opacity:.8;margin-top:2px}
+aside a .nl,.sbt .nl{white-space:nowrap}
+.sbt{display:none}
+@media (min-width:821px){
+aside{transition:width .2s ease;overflow-x:hidden}
+.sbt{display:flex;align-items:center;margin-top:auto;padding:8px 12px;border:0;border-radius:9px;background:transparent;color:var(--sideT);font:inherit;font-size:13px;cursor:pointer;opacity:.75}
+.sbt:hover{background:rgba(255,255,255,.08);color:#fff;opacity:1}
+.sbt .ic{width:16px;height:16px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+aside.col{width:68px;padding-left:10px;padding-right:10px}
+aside.col .bt,aside.col .nl,aside.col .navl{display:none}
+aside.col .brand{justify-content:center;padding:2px 0 14px}
+aside.col a,aside.col .sbt{justify-content:center;padding-left:0;padding-right:0;position:relative}
+aside.col a .ic,aside.col .sbt .ic{margin-right:0}
+aside.col .sbt .ic{transform:rotate(180deg)}
+aside.col a .bdg{position:absolute;top:3px;right:6px;min-width:0;width:8px;height:8px;padding:0;font-size:0;border-radius:50%}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
 <div class="app" id="app"></div><div id="modal"></div><div id="toast"></div><div id="print"></div><div id="lb"></div>
 <script>
@@ -916,7 +935,7 @@ const NAV=[["painel","Painel"],["os","Ordens de serviço"],["termos","Termos"],[
 const NG={os:"Operação",frota:"Frota",cadastros:"Sistema"};NAV.push(["admin","Administração"]);
 function bkBanner(){const h=hoje(),d=S.ultBk?Math.round((new Date(h)-new Date(S.ultBk))/864e5):null;if(ui.v==="backup"||S.bkAdiado===h||(d!==null&&d<=30))return"";
  return`<div class="bkb" role="alert"><span><b>${d===null?"Você ainda não baixou nenhum backup.":"O último backup baixado foi há "+d+" dias ("+fd(S.ultBk)+")."}</b> Os dados ficam só neste navegador: se o histórico for limpo ou o computador der problema, as OS e as fotos se perdem. Baixe uma cópia e guarde fora do computador.</span><button class="p" data-act="bk">⬇ Baixar backup agora</button><button data-act="gobk">Ver backups</button><button data-act="bkx">Lembrar amanhã</button></div>`}
-function render(){applyListas();$("#app").innerHTML=`<aside><div class="brand"><div class="logo"><img src="${LOGO}" alt="Prefeitura Municipal de Caaporã"></div>DMF · Caaporã/PB<small>Controle de manutenção da frota</small></div>${NAV.filter(n=>n[0]!=="admin"||ROLE()==="admin").map(n=>(NG[n[0]]?`<div class="navl">${NG[n[0]]}</div>`:"")+`<a href="#${n[0]}" class="${ui.v===n[0]?"on":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n[0]]}</svg>${n[1]}${n[0]==="admin"&&ADMPEND()?`<em class="bdg">${ADMPEND()}</em>`:""}</a>`).join("")}</aside><div class="mw"><header class="topbar"><span class="tl"><img src="${LOGO}" alt=""></span><div><b>${e(S.cfg.diretoria||"Diretoria de Manutenção da Frota")}</b><small>${e(S.cfg.orgao||"Prefeitura Municipal de Caaporã")} · Controle de manutenção da frota</small></div>${profHtml()}</header><main>${admBanner()}${VIEWS[ui.v]()}</main></div>`;if(FILL[ui.v])FILL[ui.v]();
+function render(){applyListas();$("#app").innerHTML=`<aside class="${SBCOL()?"col":""}"><div class="brand"><span class="bm">DMF</span><span class="bt">Caaporã/PB<small>Manutenção da frota</small></span></div>${NAV.filter(n=>n[0]!=="admin"||ROLE()==="admin").map(n=>(NG[n[0]]?`<div class="navl">${NG[n[0]]}</div>`:"")+`<a href="#${n[0]}" title="${n[1]}" class="${ui.v===n[0]?"on":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n[0]]}</svg><span class="nl">${n[1]}</span>${n[0]==="admin"&&ADMPEND()?`<em class="bdg">${ADMPEND()}</em>`:""}</a>`).join("")}<button type="button" class="sbt" data-act="sbt" title="Recolher/expandir menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="nl">Recolher menu</span></button></aside><div class="mw"><header class="topbar"><span class="tl"><img src="${LOGO}" alt=""></span><div><b>${e(S.cfg.diretoria||"Diretoria de Manutenção da Frota")}</b><small>${e(S.cfg.orgao||"Prefeitura Municipal de Caaporã")} · Controle de manutenção da frota</small></div>${profHtml()}</header><main>${admBanner()}${VIEWS[ui.v]()}</main></div>`;if(FILL[ui.v])FILL[ui.v]();
  if(ui.v==="cadastros"&&ui.tab==="config")$("#cf").onsubmit=ev=>{ev.preventDefault();const d=collect(ev.target);saveListas(d);S.secs=d.secs.split("\n").map(s=>s.trim()).filter(Boolean);delete d.secs;d.ano=+d.ano||S.cfg.ano;Object.assign(S.cfg,d);save();render();toast("Configurações salvas.")}}
 function route(){let h=(location.hash||"#painel").slice(1);if(h==="inicio")h="painel";{const OM={empenhos:"emp",enviados:"env",recebidos:"rec",oficios:ui.otab||"emp"};if(OM[h]){ui.otab=OM[h];h="oficios"}}if(h==="cartoes"){ui.ttab="cartoes";h="termos"}else if(h==="termos")ui.ttab="entrega";else if(TABS.some(t=>t[0]===h)){ui.tab=h;h="cadastros"}else if(h==="cadastros"&&!ui.tab)ui.tab="cred";ui.v=["painel","os","termos","oficios","frota","antes","cadastros","backup","admin"].includes(h)&&(h!=="admin"||ROLE()==="admin")?h:"painel";ui.q=ui.f1=ui.f2="";render()}
 /* ---------- backup / exportação ---------- */
@@ -1109,10 +1128,12 @@ const SB_URL="https://bpersdgzmkuemklluvpw.supabase.co",SB_KEY="eyJhbGciOiJIUzI1
 let sb=null,ME=null,PROF=null,SV=0,CAN=false,STAT="",ADM=[],PT=null,PUSHING=false,PEND=false;
 const FB=()=>sb.storage.from("arquivos"),ROLE=()=>PROF?PROF.cargo:"";
 const CARGOS={pendente:"Sem acesso",consulta:"Consulta (só visualiza)",operador:"Operador (visualiza e edita)",admin:"Administrador"};
-const RO=["close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","pfm","ofp","recarregar"];
+const RO=["close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","pfm","sbt","ofp","recarregar"];
 const podeAct=a=>{const r=ROLE();if(r==="admin")return true;if(r==="operador"){if(["rs","rz"].includes(a)){toast("Só o administrador pode importar dados.");return false}return true}if(RO.includes(a))return true;toast("Seu acesso é só de consulta.");return false};
 const setSt=s=>{STAT=s;const el=$("#sbst");if(el)el.textContent=s};
 const footHtml=()=>`<div class="side-foot"><b>${e(PROF.nome||ME.email)}</b><br><span>${e(CARGOS[PROF.cargo])}</span><br><span id="sbst">${e(STAT||"Conectado ao banco")}</span><br><button class="s" data-act="sair" style="margin-top:6px">Sair</button></div>`;
+const SBCOL=()=>{try{return localStorage.getItem("sbcol")==="1"}catch(_){return false}};
+ACT.sbt=()=>{const a=document.querySelector("aside");if(!a)return;const c=a.classList.toggle("col");try{localStorage.setItem("sbcol",c?"1":"0")}catch(_){}};
 ACT.pfm=()=>{const m=document.querySelector(".pfm");if(m)m.hidden=!m.hidden};
 const ADMPEND=()=>ADM.filter(p=>p.cargo==="pendente").length;
 const admBanner=()=>{if(ROLE()!=="admin"||ui.v==="admin"||!ADMPEND())return"";const n=ADM.filter(p=>p.cargo==="pendente");return`<div class="bkb"><span><b>${n.length} pessoa(s) aguardando liberação de acesso:</b> ${n.map(p=>e(p.nome||p.email)).join(", ")}</span><button class="p" data-act="goadm">Ver agora</button></div>`};
