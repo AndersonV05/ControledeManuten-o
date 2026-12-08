@@ -416,11 +416,12 @@ aside{overflow-y:auto;scrollbar-width:none}aside::-webkit-scrollbar{display:none
 .osd .oact{display:flex;flex-wrap:nowrap;gap:5px;margin-top:0}.osd .oact button{width:auto;flex:1 1 auto;padding:3px 7px;font-size:11.5px;white-space:nowrap;margin:0}.osd .stp{margin:0}
 @media (max-width:1000px){.odg3{grid-template-columns:1fr 1fr}.odg3>div:first-child{grid-column:1/-1}.osd{grid-column:1/-1}}
 @media (max-width:600px){.odg3{grid-template-columns:1fr}.odet .steps.s4{grid-template-columns:1fr}}
-/* v12: cada OS com um tom suave próprio (linha + painel aberto da mesma cor) */
-:root{--t0:#eaf3fd;--t1:#edf7ea;--t2:#fdf4e2;--t3:#f4ecf9}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t0:#17293b;--t1:#183221;--t2:#34291a;--t3:#2b2338}}
-:root[data-theme="dark"]{--t0:#17293b;--t1:#183221;--t2:#34291a;--t3:#2b2338}
-.t.osc tbody.og.z0{background:var(--t0)}.t.osc tbody.og.z1{background:var(--t1)}.t.osc tbody.og.z2{background:var(--t2)}.t.osc tbody.og.z3{background:var(--t3)}
+/* v12: OS alternando entre dois tons próximos (fundo + faixa lateral) */
+:root{--t0:#f6f8fa;--t1:#e6edf3;--b0:#a9b8c4;--b1:#6f879a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t0:#16212a;--t1:#202e3a;--b0:#4a5d6b;--b1:#7a91a2}}
+:root[data-theme="dark"]{--t0:#16212a;--t1:#202e3a;--b0:#4a5d6b;--b1:#7a91a2}
+.t.osc tbody.og.z0{background:var(--t0);--sc:var(--b0)}
+.t.osc tbody.og.z1{background:var(--t1);--sc:var(--b1)}
 .t.osc tbody.og>tr.odet>td{background:transparent}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
 <div class="app" id="app"></div><div id="modal"></div><div id="toast"></div><div id="print"></div><div id="lb"></div>
@@ -1037,7 +1038,7 @@ const stDots=o=>[...stepBtns(o).matchAll(/class="stp (\w+)"[^>]*><i>[^<]*<\/i><s
 function osFill(){if(S.osVis==="d")return osFillD();ui.opn=ui.opn||{};
  const a=S.os.filter(o=>{const v=veic(o.placa)||{};return hit(ui.q,o.num,o.placa,v.prefixo,vtxt(v),v.sec,o.cred,o.condutor,o.relato)&&(!ui.f1||stat(o)[0]===ui.f1)&&(!ui.f2||v.sec===ui.f2)}).sort((x,y)=>y.num.localeCompare(x.num));
  $("#tbl").innerHTML=a.length?`<table class="t os osc"><thead><tr><th>OS</th><th>Veículo</th><th>Secretaria</th><th>Credenciado / tipo</th><th class="r">Valor</th><th>Situação</th><th>Etapas</th><th></th></tr></thead>${a.map((o,i)=>{const v=veic(o.placa)||{},al=alertasK(o),op=!!ui.opn[o.id],g=gasto(o);
- return`<tbody class="og z${i%4} st-${stat(o)[1]}"><tr class="orow${op?" open":""}" data-act="oex" data-id="${e(o.id)}"><td><span class="num">${e(o.num)}</span><br><span class="mut sm">${fd(o.abertura)}</span></td><td><b>${e(o.placa)||'<span class="mut">sem placa</span>'}</b><br><span class="mut sm">${e(vtxt(v))}</span></td><td class="sm">${e(v.sec||"")}</td><td class="sm">${e(o.cred)||'<span class="mut">sem credenciado</span>'}<br><span class="mut">${e(o.tipo)}</span></td><td class="r">${g?money(g):"–"}</td><td>${pill(o)}<br><span class="mut sm">${dias(o)!==""?dias(o)+" dia(s)":""}</span>${al.length?`<span class="alc ${al.some(x=>x.k==="bad")?"bad":"wait"}" title="${e(al.map(x=>x.t).join("; "))}">${al.length} alerta${al.length>1?"s":""}</span>`:""}</td><td><span class="sds">${stDots(o)}</span></td><td class="chv">${op?"▾":"▸"}</td></tr>
+ return`<tbody class="og z${i%2} st-${stat(o)[1]}"><tr class="orow${op?" open":""}" data-act="oex" data-id="${e(o.id)}"><td><span class="num">${e(o.num)}</span><br><span class="mut sm">${fd(o.abertura)}</span></td><td><b>${e(o.placa)||'<span class="mut">sem placa</span>'}</b><br><span class="mut sm">${e(vtxt(v))}</span></td><td class="sm">${e(v.sec||"")}</td><td class="sm">${e(o.cred)||'<span class="mut">sem credenciado</span>'}<br><span class="mut">${e(o.tipo)}</span></td><td class="r">${g?money(g):"–"}</td><td>${pill(o)}<br><span class="mut sm">${dias(o)!==""?dias(o)+" dia(s)":""}</span>${al.length?`<span class="alc ${al.some(x=>x.k==="bad")?"bad":"wait"}" title="${e(al.map(x=>x.t).join("; "))}">${al.length} alerta${al.length>1?"s":""}</span>`:""}</td><td><span class="sds">${stDots(o)}</span></td><td class="chv">${op?"▾":"▸"}</td></tr>
 <tr class="odet${op?" open":""}"><td colspan="8" data-l=""><div class="odg3"><div><div class="stx" style="max-width:none">${e(stx(o))}</div>${alHtml(o)}${o.relato?`<p class="mut sm" style="margin:8px 0 0"><b>Relato:</b> ${e(o.relato)}</p>`:""}${o.condutor?`<p class="mut sm" style="margin:4px 0 0"><b>Condutor:</b> ${e(o.condutor)}</p>`:""}</div><div class="steps s4">${stepArr(o).slice(0,4).join("")}</div><div class="osd">${stepArr(o)[4]}<div class="oact">${btn("eo",o.id,"✎ Editar dados")}${!o.dConc&&o.canc!=="SIM"?btn("opr",o.id,"✔ OS pronta","p"):""}${btn("do",o.id,"Excluir","d")}</div></div></div></td></tr></tbody>`}).join("")}</table>`:empty(S.os.length?"Nenhuma OS encontrada.":"Nenhuma OS ainda.")}
 ACT.opr=id=>{const o=S.os.find(x=>x.id===id);if(!o)return;ask("Marcar esta OS como pronta? A data de conclusão será hoje ("+fd(hoje())+"). Você pode ajustar depois em “Editar dados”.",()=>{o.dConc=hoje();save();render();toast("OS marcada como pronta.")})};
 ACT.ovis=()=>{S.osVis=S.osVis==="d"?"c":"d";save();render()};
