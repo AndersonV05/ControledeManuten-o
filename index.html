@@ -649,10 +649,11 @@ const veic=p=>{p=nzp(p);if(!p)return undefined;return S.frota.find(f=>nzp(f.plac
 const vtxt=v=>v&&(v.marca||v.modelo)?`${v.marca||""} ${v.modelo||""}`.trim():"";
 function nextNum(arr,suf){const m=arr.reduce((a,x)=>Math.max(a,parseInt(x.num)||0),0)+1;return String(m).padStart(3,"0")+"/"+S.cfg.ano+(suf?"-"+S.cfg.sufixo:"")}
 /* ---------- OS: status, dias, alertas ---------- */
-function stat(o){if(o.canc==="SIM")return["CANCELADA","can"];if(o.dPag)return["PAGA","ok"];if(o.dLiq)return["LIQUIDADA","wait"];
+const SEMEMP=o=>o.precEmp==="NÃO",FIM=s=>s==="PAGA"||s==="PRONTA";
+function stat(o){if(o.canc==="SIM")return["CANCELADA","can"];if(SEMEMP(o)&&o.dConc)return["PRONTA","ok"];if(o.dPag)return["PAGA","ok"];if(o.dLiq)return["LIQUIDADA","wait"];
  if(o.dConc&&o.nf)return["NF RECEBIDA – AGUARD. LIQUIDAÇÃO","wait"];if(o.dConc)return["CONCLUÍDA – AGUARD. NF","wait"];if(o.dEnt)return["EM EXECUÇÃO","run"];
  if(o.dEmp)return["EMPENHADA – AGUARD. EXECUÇÃO","run"];if(o.dAut)return["AUTORIZADA – AGUARD. EMPENHO","mid"];if(o.dDiag)return["DIAGNOSTICADA – AGUARD. AUTORIZAÇÃO","mid"];return["ABERTA – AGUARD. DIAGNÓSTICO","new"]}
-const STATS=["ABERTA – AGUARD. DIAGNÓSTICO","DIAGNOSTICADA – AGUARD. AUTORIZAÇÃO","AUTORIZADA – AGUARD. EMPENHO","EMPENHADA – AGUARD. EXECUÇÃO","EM EXECUÇÃO","CONCLUÍDA – AGUARD. NF","NF RECEBIDA – AGUARD. LIQUIDAÇÃO","LIQUIDADA","PAGA","CANCELADA"];
+const STATS=["ABERTA – AGUARD. DIAGNÓSTICO","DIAGNOSTICADA – AGUARD. AUTORIZAÇÃO","AUTORIZADA – AGUARD. EMPENHO","EMPENHADA – AGUARD. EXECUÇÃO","EM EXECUÇÃO","CONCLUÍDA – AGUARD. NF","NF RECEBIDA – AGUARD. LIQUIDAÇÃO","LIQUIDADA","PAGA","PRONTA","CANCELADA"];
 const dias=o=>o.abertura?Math.max(0,Math.round((new Date(o.dConc||hoje())-new Date(o.abertura))/864e5)):"";
 const STEXP=["Aberta, aguardando diagnóstico. Falta fazer o diagnóstico do veículo (etapa 1).",
 "Diagnosticada, aguardando autorização. Falta lançar a requisição de peças e serviços (etapa 3) e a data de autorização em “Editar dados da OS”.",
@@ -663,16 +664,17 @@ const STEXP=["Aberta, aguardando diagnóstico. Falta fazer o diagnóstico do ve�
 "NF recebida, aguardando liquidação. Falta o fiscal conferir e lançar a data da liquidação.",
 "Liquidada, aguardando pagamento. Falta lançar a ordem de pagamento e a data do pagamento.",
 "Paga. Nada pendente.",
+"Pronta, sem empenho. Serviço resolvido sem compra de peças. Nada pendente.",
 "Cancelada. Não segue mais o fluxo."];
 const stx=o=>STEXP[STATS.indexOf(stat(o)[0])]||"";
 function alertasK(o){const v=veic(o.placa),a=[],s=stat(o)[0],B=(t,c)=>a.push({t,c,k:"bad"}),W=(t,c)=>a.push({t,c,k:"wait"});
  if(v&&v.prop==="LOCADO")W("Veículo LOCADO","Confira se a manutenção cabe à locadora (cadastro no menu Frota)");
  if(v&&v.sit==="Inativo")W("Veículo consta como inativo no cadastro","Confira a situação no menu Frota");
  const c=S.cred.find(x=>x.nome===o.cred);if(c&&c.fim&&o.abertura&&c.fim<o.abertura)B("Credenciamento vencido na data de abertura","Confira a vigência em Cadastros › Credenciados ou a data de abertura em “Editar dados da OS”");
- if(o.dEnt&&!o.dEmp)B("Entrada na oficina sem empenho informado","Lance o número e a data do empenho em “Editar dados da OS”");
+ if(o.dEnt&&!o.dEmp&&!SEMEMP(o))B("Entrada na oficina sem empenho informado","Lance o número e a data do empenho em “Editar dados da OS”");
  if(o.kmSaida!==""&&o.km!==""&&+o.kmSaida<+o.km)B("KM de saída menor que o de entrada","Corrija o KM de entrada ou de saída em “Editar dados da OS”");
  if(o.dConc&&o.abertura&&o.dConc<o.abertura)B("Conclusão anterior à abertura","Corrija a data de abertura ou de conclusão em “Editar dados da OS”");
- if(!o.dConc&&!["CANCELADA","PAGA"].includes(s)&&dias(o)>15)W("Veículo há "+dias(o)+" dias em manutenção","Cobre a conclusão do credenciado e lance a data de conclusão em “Editar dados da OS”");
+ if(!o.dConc&&!["CANCELADA","PAGA","PRONTA"].includes(s)&&dias(o)>15)W("Veículo há "+dias(o)+" dias em manutenção","Cobre a conclusão do credenciado e lance a data de conclusão em “Editar dados da OS”");
  const t=tot(o);if(o.vNf!==""&&o.vNf!=null&&t.apl>0&&Math.abs(+o.vNf-t.apl)>0.009)B("Valor da NF ("+money(+o.vNf)+") difere do total aplicado ("+money(t.apl)+")","Confira a etapa 4 (Aplicação) ou o valor da NF em “Editar dados da OS”");
  if(t.pend)W(t.pend+" aplicação(ões) sem conferência do fiscal","Confira cada item na etapa 4 (Aplicação)");
  if(t.over)B("Item aplicado acima do autorizado ou sem autorização","Confira as etapas 3 (Requisição) e 4 (Aplicação)");
@@ -682,8 +684,8 @@ const alertas=o=>alertasK(o).map(a=>a.t+". "+a.c+".");
 const alShort=s=>s.split(". ")[0].replace(/\.$/,"")+".";
 const probs=o=>alertasK(o).filter(a=>a.k==="bad");
 const alHtml=o=>alertasK(o).map(a=>`<div class="alx ${a.k}">${a.k==="bad"?"✖":"●"} <b>${e(a.t)}.</b> ${e(a.c)}.</div>`).join("");
-const legHtml=()=>`<p class="mut" style="margin:12px 0 8px">Cores: <span class="pill bad">vermelho</span> erro a corrigir · <span class="pill wait">amarelo</span> aguardando uma etapa · <span class="pill ok">verde</span> em ordem. Os status seguem esta ordem, da abertura ao pagamento:</p><ol class="leg">${STATS.map((s,i)=>`<li><span class="pill ${i===8?"ok":i===9?"can":"wait"}">${e(s)}</span><span>${e(STEXP[i])}</span></li>`).join("")}</ol>`;
-const semaf=V=>{const pr=V.filter(r=>probs(r.o).length),ag=V.filter(r=>r.s!=="PAGA"&&!probs(r.o).length),ok=V.filter(r=>r.s==="PAGA"&&!probs(r.o).length);
+const legHtml=()=>`<p class="mut" style="margin:12px 0 8px">Cores: <span class="pill bad">vermelho</span> erro a corrigir · <span class="pill wait">amarelo</span> aguardando uma etapa · <span class="pill ok">verde</span> em ordem. Os status seguem esta ordem, da abertura ao pagamento:</p><ol class="leg">${STATS.map((s,i)=>`<li><span class="pill ${i===8||i===9?"ok":i===10?"can":"wait"}">${e(s)}</span><span>${e(STEXP[i])}</span></li>`).join("")}</ol>`;
+const semaf=V=>{const pr=V.filter(r=>probs(r.o).length),ag=V.filter(r=>!FIM(r.s)&&!probs(r.o).length),ok=V.filter(r=>FIM(r.s)&&!probs(r.o).length);
  return`<div class="semc"><span class="sk bad" title="Têm erro a corrigir"><b>${pr.length}</b> com problema</span><span class="sk wait" title="Sem erro, falta uma etapa"><b>${ag.length}</b> aguardando etapa</span><span class="sk ok" title="Pagas e sem alerta"><b>${ok.length}</b> em ordem</span></div>`};
 const pill=o=>{const[t,c]=stat(o);return`<span class="pill ${c}">${e(t)}</span>`};
 /* ---------- helpers de formulário ---------- */
@@ -819,11 +821,12 @@ function osForm(o){const n=!o.id;o=Object.assign({num:nextNum(S.os,1),abertura:h
  const hoje_=hoje(),creds=[""].concat(S.cred.filter(c=>!c.fim||c.fim>=hoje_||c.nome===o.cred).map(c=>c.nome));
  const D=(k,l,w="w3")=>fld(k,l,o[k]||"",{t:"date",w});
  const body=vlist()+`<div id="pv" style="padding-top:12px"></div>`+fs("Abertura e identificação",fld("numx","Nº da OS (pode alterar)",o.num,{w:"w3",a:"required"})+D("abertura","Data de abertura")+fld("placa","Placa (ou prefixo)",o.placa||"",{l:"vl",w:"w3",a:'style="text-transform:uppercase" required'})+fld("km","KM de entrada",o.km,{t:"number",w:"w3"})+`<div class="vc" id="vc"></div>`+
- fld("condutor","Condutor que apresentou",o.condutor||"",{w:"w6"})+fld("tipo","Tipo de manutenção",o.tipo,{t:"sel",opts:TIPOS,w:"w6"})+fld("relato","Relato do defeito / solicitação",o.relato||"",{t:"area",r:2,w:"w12"})+fld("cred","Credenciado",o.cred||"",{t:"sel",opts:creds,w:"w12"}))+
+ fld("condutor","Condutor que apresentou",o.condutor||"",{w:"w6"})+fld("tipo","Tipo de manutenção",o.tipo,{t:"sel",opts:TIPOS,w:"w6"})+fld("precEmp","Vai precisar de empenho?",n?(o.precEmp||""):(o.precEmp||"SIM"),{t:"sel",opts:n?["","SIM","NÃO"]:["SIM","NÃO"],w:"w6",a:"required"})+fld("relato","Relato do defeito / solicitação",o.relato||"",{t:"area",r:2,w:"w12"})+fld("cred","Credenciado",o.cred||"",{t:"sel",opts:creds,w:"w12"}))+
  fs("Andamento e execução",""+D("dAut","Data da autorização")+D("dEnt","Data entrada na oficina")+D("dConc","Data de conclusão")+fld("kmSaida","KM de saída",o.kmSaida,{t:"number",w:"w3"})+fld("totAut","Total autorizado (R$)",o.totAut==null?"":o.totAut,{t:"number",w:"w3",a:'step="0.01"'})+fld("totApl","Total aplicado (R$)",o.totApl==null?"":o.totApl,{t:"number",w:"w3",a:'step="0.01"'})+`<div class="vc" style="font-size:12px">Os totais são calculados automaticamente pela requisição e pela aplicação. Só digite um valor aqui se quiser <b>substituir</b> o automático (campo vazio = automático).</div>`)+
  fs("Empenho, liquidação e pagamento",fld("empenho","Nº do empenho",o.empenho||"",{w:"w3"})+D("dEmp","Data do empenho")+fld("nf","Nº da NF",o.nf||"",{w:"w3"})+D("dNf","Data da NF")+fld("vNf","Valor da NF (R$)",o.vNf,{t:"number",w:"w3",a:'step="0.01"'})+D("dLiq","Data da liquidação")+fld("op","Nº OP / pagamento",o.op||"",{w:"w3"})+D("dPag","Data do pagamento")+fld("canc","Cancelada?",o.canc,{t:"sel",opts:["NÃO","SIM"],w:"w3"}));
  modal((n?"Abrir":"Editar")+" OS "+o.num,body,d=>{
   if(!d.placa.trim()){toast("Informe a placa do veículo.");return false}
+  if(!d.precEmp){toast("Informe se a OS vai precisar de empenho.");return false}
   let nn=(d.numx||"").trim();if(!nn){toast("Informe o número da OS.");return false}if(/^\d{1,3}$/.test(nn))nn=nn.padStart(3,"0")+"/"+S.cfg.ano+"-"+S.cfg.sufixo;
   if(S.os.some(z=>z.num===nn&&z.id!==o.id)){toast("Já existe uma OS com o número "+nn+".");return false}
   const r=Object.assign({},o,d,{id:o.id||uid(),num:nn,placa:(veic(d.placa)||{placa:d.placa.trim().toUpperCase()}).placa});delete r.numx;
@@ -975,7 +978,7 @@ function hbars(rows,fmt,act){rows=rows.filter(r=>r[1]>0);if(!rows.length)return 
  return rows.map(r=>`<div class="hb"><span class="lbl" title="${e(r[0])}">${act&&r[0]!=="(não informado)"?`<a href="#" data-act="${act}" data-id="${e(r[0])}">${e(r[0])}</a>`:e(r[0])}${r[2]?` <span class="mut">${e(r[2])}</span>`:""}</span><span class="tr"><i style="width:${Math.max(1.5,r[1]/m*100)}%"></i></span><b>${fmt(r[1])}</b></div>`).join("")}
 function group(L,kf){const g={};L.forEach(r=>{const k=kf(r)||"(não informado)";(g[k]=g[k]||{n:0,v:0,k}).n++;g[k].v+=r.g});return Object.values(g)}
 function painelFill(){const per=ui.f1;const L=S.os.filter(o=>(!per||(o.abertura||"").startsWith(per))&&(!ui.f2||(veic(o.placa)||{}).sec===ui.f2)).map(o=>({o,v:veic(o.placa)||{},g:gasto(o),s:stat(o)[0]}));
- const V=L.filter(r=>r.s!=="CANCELADA"),tg=V.reduce((a,r)=>a+r.g,0),pago=V.filter(r=>r.o.dPag).reduce((a,r)=>a+r.g,0),ab=V.filter(r=>r.s!=="PAGA"),par=V.filter(r=>!r.o.dConc),
+ const V=L.filter(r=>r.s!=="CANCELADA"),tg=V.reduce((a,r)=>a+r.g,0),pago=V.filter(r=>r.o.dPag).reduce((a,r)=>a+r.g,0),ab=V.filter(r=>!FIM(r.s)),par=V.filter(r=>!r.o.dConc),
   cc=V.filter(r=>r.o.dConc&&dias(r.o)!==""),md=cc.length?cc.reduce((a,r)=>a+dias(r.o),0)/cc.length:0,nv=new Set(V.map(r=>r.o.placa)).size;
  // meses
  let ks=[];if(/^\d{4}$/.test(per))ks=MES.map((m,i)=>per+"-"+String(i+1).padStart(2,"0"));else{const mx=V.reduce((a,r)=>(r.o.abertura||"")>a?r.o.abertura:a,hoje().slice(0,7));let y=+mx.slice(0,4),m=+mx.slice(5,7);for(let i=0;i<12;i++){ks.unshift(y+"-"+String(m).padStart(2,"0"));if(--m<1){m=12;y--}}}
@@ -1035,7 +1038,7 @@ const hit=(q,...a)=>{if(!q)return true;const lq=q.toLowerCase();if(a.join(" ").t
 const TICO={frota:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',cred:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M8 11h.01M12 11h.01M16 11h.01"/>',config:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'};
 const TCNT=k=>k==="frota"?`<em>${S.frota.length}</em>`:k==="cred"?`<em>${S.cred.length}</em>`:"";
 const TABS=[["cred","Credenciados"],["config","Configurações"]];
-function pendHtml(){const sd=S.os.filter(o=>stat(o)[0]===STATS[0]),sem=S.termos.filter(t=>!t.osNum),ab=S.os.filter(o=>!["PAGA","CANCELADA"].includes(stat(o)[0])),al=S.os.filter(o=>alertas(o).length),of=S.termos.filter(t=>!t.devol);
+function pendHtml(){const sd=S.os.filter(o=>stat(o)[0]===STATS[0]),sem=S.termos.filter(t=>!t.osNum),ab=S.os.filter(o=>!["PAGA","PRONTA","CANCELADA"].includes(stat(o)[0])),al=S.os.filter(o=>alertas(o).length),of=S.termos.filter(t=>!t.devol);
  return `<h2 class="sh">Pendências</h2>`+
  `<div class="kpis"><div class="kpi"><b>${sem.length}</b><span>Termos aguardando OS</span></div><div class="kpi"><b>${ab.length}</b><span>OS em aberto</span></div><div class="kpi"><b>${sd.length}</b><span>OS aguardando diagnóstico</span></div><div class="kpi"><b>${of.length}</b><span>Bens ainda não devolvidos</span></div></div>
  <div class="card"><h3>Termos aguardando a abertura da OS</h3>${sem.length?sem.map(t=>`<div class="row"><div><span class="num">${e(t.num)}</span> · ${e(t.placa)} <span class="mut">${e(t.marca)} · ${e(t.sec)}</span><br><span class="mut">${e((t.defeito||"").slice(0,110))}</span></div>${btn("gos",t.id,"Gerar OS","p")}</div>`).join(""):empty("Nenhum termo pendente.")}</div>
@@ -1214,7 +1217,7 @@ function osFill(){if(S.osVis==="d")return osFillD();ui.opn=ui.opn||{};
  $("#tbl").innerHTML=a.length?`<table class="t os osc"><thead><tr><th>OS</th><th>Veículo</th><th>Secretaria</th><th>Credenciado / tipo</th><th class="r">Valor</th><th>Situação</th><th>Etapas</th><th></th></tr></thead>${a.map((o,i)=>{const v=veic(o.placa)||{},al=alertasK(o),op=!!ui.opn[o.id],g=gasto(o);
  return`<tbody class="og z${i%2} st-${stat(o)[1]}"><tr class="orow${op?" open":""}" data-act="oex" data-id="${e(o.id)}"><td><span class="num">${e(o.num)}</span><br><span class="mut sm">${fd(o.abertura)}</span></td><td><b>${e(o.placa)||'<span class="mut">sem placa</span>'}</b><br><span class="mut sm">${e(vtxt(v))}</span></td><td class="sm" title="${e(v.sec||"")}">${e(secAb(v.sec))}</td><td class="sm">${e(o.cred)||'<span class="mut">sem credenciado</span>'}<br><span class="mut">${e(o.tipo)}</span></td><td class="r">${g?money(g):"–"}</td><td>${pill(o)}<br><span class="mut sm">${dias(o)!==""?dias(o)+" dia(s)":""}</span>${al.length?`<span class="alc ${al.some(x=>x.k==="bad")?"bad":"wait"}" title="${e(al.map(x=>x.t).join("; "))}">${al.length} alerta${al.length>1?"s":""}</span>`:""}</td><td><span class="sds">${stDots(o)}</span>${stNext(o)}</td><td class="chv">${op?"▾":"▸"}</td></tr>
 <tr class="odet${op?" open":""}"><td colspan="8" data-l=""><div class="odg3"><div><div class="stx" style="max-width:none">${e(stx(o))}</div>${alHtml(o)}${o.relato?`<p class="mut sm" style="margin:8px 0 0"><b>Relato:</b> ${e(o.relato)}</p>`:""}${o.condutor?`<p class="mut sm" style="margin:4px 0 0"><b>Condutor:</b> ${e(o.condutor)}</p>`:""}</div><div class="steps s4">${stepArr(o).slice(0,4).join("")}</div><div class="osd">${stepArr(o)[4]}<div class="oact">${btn("eo",o.id,"✎ Editar dados")}${!o.dConc&&o.canc!=="SIM"?btn("opr",o.id,"✔ OS pronta","p"):""}${btn("do",o.id,"Excluir","d")}</div></div></div></td></tr></tbody>`}).join("")}</table>`:empty(S.os.length?"Nenhuma OS encontrada.":"Nenhuma OS ainda.")}
-ACT.opr=id=>{const o=S.os.find(x=>x.id===id);if(!o)return;ask("Marcar esta OS como pronta? A data de conclusão será hoje ("+fd(hoje())+"). Você pode ajustar depois em “Editar dados”.",()=>{o.dConc=hoje();save();render();toast("OS marcada como pronta.")})};
+ACT.opr=id=>{const o=S.os.find(x=>x.id===id);if(!o)return;ask(SEMEMP(o)?"Marcar esta OS como PRONTA? Ela não precisa de empenho, então será encerrada com conclusão hoje ("+fd(hoje())+"). Você pode ajustar depois em “Editar dados”.":"Marcar esta OS como pronta? A data de conclusão será hoje ("+fd(hoje())+") e ela seguirá para NF, liquidação e pagamento. Se o serviço não precisou de empenho, mude “Vai precisar de empenho?” para NÃO em “Editar dados”.",()=>{o.dConc=hoje();save();render();toast(SEMEMP(o)?"OS pronta e encerrada.":"OS marcada como pronta.")})};
 ACT.ovis=()=>{S.osVis=S.osVis==="d"?"c":"d";save();render()};
 ACT.oex=id=>{ui.opn=ui.opn||{};ui.ao=ui.opn[id]?null:id;ui.opn[id]=!ui.opn[id];const tr=[...document.querySelectorAll("tr.orow")].find(r=>r.dataset.id===id);if(!tr)return;tr.classList.toggle("open",ui.opn[id]);const d=tr.nextElementSibling;if(d)d.classList.toggle("open",ui.opn[id]);const c=tr.querySelector(".chv");if(c)c.textContent=ui.opn[id]?"▾":"▸"};
 function apMatrix(){const ks=flatKeys(DIAG);let g="";const rows=ks.map((k,i)=>{const p=k.indexOf(" – "),gr=k.slice(0,p),it=k.slice(p+3),a=apOf(k);let h="";if(gr!==g){g=gr;h=`<tr class="gh"><td colspan="${FAMS.length+1}">${e(gr)}</td></tr>`}return h+`<tr><td>${e(it)}</td>${FAMS.map(f=>`<td><input type="checkbox" data-ap="${i}" data-f="${f[0]}" ${a.includes(f[0])?"checked":""} aria-label="${e(it)} – ${e(f[1])}"></td>`).join("")}</tr>`}).join("");
