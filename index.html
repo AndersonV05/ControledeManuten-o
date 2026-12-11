@@ -956,6 +956,138 @@ body.ro .odr .oact{display:none}
 .osdt tr.odet>td{padding-top:2px}
 @media (max-width:1350px){.odg{grid-template-columns:1fr}}
 @media (max-width:900px){.odet .steps.s5{grid-template-columns:repeat(2,minmax(0,1fr))}.odr .oact{justify-content:flex-start}}
+/* v18 (3b): menu no celular */
+.mbm,.mbb,.mscr{display:none}
+@media (max-width:820px){
+.app{flex-direction:column;height:auto;min-height:100%}
+aside,aside.col{position:fixed;top:0;left:0;bottom:0;z-index:70;width:min(86vw,310px);flex-direction:column;align-items:stretch;gap:0;padding:14px 10px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateX(-104%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s;box-shadow:none}
+body.mnav aside{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s;box-shadow:10px 0 36px rgba(0,0,0,.38)}
+aside .brand,aside.col .brand{display:flex;justify-content:flex-start;padding:4px 6px 14px}
+aside .bt,aside.col .bt{display:block}
+aside .nl,aside.col .nl{display:inline}
+aside .navl,aside.col .navl{display:block}
+aside a,aside.col a{white-space:normal;margin:0 0 2px;padding:11px 12px;font-size:15px;justify-content:flex-start;min-height:44px}
+aside a .ic,aside.col a .ic{margin-right:12px;width:19px;height:19px}
+aside.col a .bdg{position:static;width:auto;height:auto;padding:1px 7px;font-size:11px;border-radius:99px;margin-left:auto}
+aside .gp .chv,aside.col .gp .chv{display:block;margin-left:auto}
+aside .snvw,aside.col .snvw{display:none}
+aside .snvw.open,aside.col .snvw.open{display:block}
+aside .snv,aside.col .snv{display:flex;flex-direction:column;margin:0}
+aside .snv a{padding:10px 12px 10px 42px!important;font-size:14px;min-height:40px}
+aside .sbt{display:none}
+.mscr{display:block;position:fixed;inset:0;z-index:65;background:rgba(4,12,26,.52);opacity:0;pointer-events:none;transition:opacity .24s ease;-webkit-tap-highlight-color:transparent}
+body.mnav .mscr{opacity:1;pointer-events:auto}
+body.mnav{overflow:hidden}
+.topbar{position:sticky;top:0;z-index:40;gap:8px;padding:8px 10px 11px}
+.mbm{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;flex:none;padding:0;margin:0;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mbm:active{transform:scale(.96)}
+.topbar .tl{padding:2px 4px;flex:none}
+.topbar img{height:28px}
+.topbar>div:not(.pfw){min-width:0;flex:1}
+.topbar>div:not(.pfw) b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.topbar>div:not(.pfw) small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.topbar .pfw{gap:6px;flex:none}
+.topbar .pfn,.topbar .pfb>svg{display:none!important}
+.topbar .pfb{padding:3px}
+aside,aside.col{background:linear-gradient(180deg,var(--nv1,#132a4f),var(--nv2,#0b1a35))}
+aside .navl,aside.col .navl{font-size:11.5px;margin-top:8px;padding:12px 12px 5px}
+.topbar .thb{width:38px;height:38px}
+.mbb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(0,0,0,.07)}
+.mbb a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;border-radius:12px;position:relative;-webkit-tap-highlight-color:transparent}
+.mbb a .ic{width:22px;height:22px;margin:0;color:inherit;stroke-width:1.9}
+.mbb a.on{color:var(--pri)}
+.mbb a.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--pri)}
+.mbb a:active{background:var(--hov)}
+.mbb .bdg{position:absolute;top:3px;left:calc(50% + 6px);margin:0;font-size:10px;padding:0 5px;line-height:16px;min-width:16px;text-align:center}
+main{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+.mw:has(.fab) main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+.fab{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+#toast{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 28px);border-radius:14px}
+}
+@media (max-width:380px){.topbar .tl{display:none}}
+@media (prefers-reduced-motion:reduce){aside,.mscr{transition:none!important}}
+@media print{.mbb,.mscr,.mbm{display:none!important}}
+/* v19: relatório fotográfico Antes e Depois (papel timbrado) */
+.rf{font:9.5pt/1.4 Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#1a1f24;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rf.rfm0{position:fixed;left:-9999px;top:0;width:176mm;visibility:hidden}
+.rf .bk{display:flow-root;padding-bottom:2.8mm}
+.rf h1,.rf h2,.rf h3,.rf p{margin:0}
+.rfpn{position:absolute;top:-6mm;right:0;font-size:7.5pt;color:#6b7680}
+.rft{display:flex;align-items:center;gap:4mm;padding:0 0 3mm;border-bottom:.6mm solid #138a3e;position:relative}
+.rft::after{content:"";position:absolute;right:0;bottom:-.6mm;width:26%;height:.6mm;background:#f5c400}
+.rftm svg{display:block;width:13mm;height:13mm}
+.rftx{flex:1;min-width:0}
+.rftx small{display:block;font-size:8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#138a3e}
+.rftx h1{font-size:20pt;line-height:1.05;font-weight:800;color:#0f2a1a}
+.rftx span{display:block;font-size:8.5pt;color:#55606a;margin-top:.6mm}
+.rfn{text-align:right;flex:none;background:#f3f8f4;border:1px solid #cfe3d5;border-radius:2.5mm;padding:1.8mm 3.5mm}
+.rfn small{display:block;font-size:7pt;text-transform:uppercase;letter-spacing:.1em;color:#55606a}
+.rfn b{display:block;font-size:12pt;color:#0f2a1a}
+.rfn span{font-size:8pt;color:#55606a}
+.rfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid #d9e0e5;border-radius:2.5mm;overflow:hidden;background:#e3e9ed}
+.rfi{padding:1.6mm 2.6mm;background:#fff;min-width:0}
+.rfi.w2{grid-column:span 2}
+.rfi small{display:block;font-size:6.8pt;text-transform:uppercase;letter-spacing:.08em;color:#6b7680;font-weight:700}
+.rfi b{display:block;font-size:9.5pt;font-weight:600;overflow-wrap:anywhere}
+.rfs{border-left:1mm solid #138a3e;background:rgba(243,248,244,.92);padding:2mm 3mm;border-radius:0 2mm 2mm 0}
+.rfs h3,.rfc h3{font-size:8pt;text-transform:uppercase;letter-spacing:.1em;color:#138a3e;margin-bottom:.8mm}
+.rfs.rfr{border-left-color:#c27c0e;background:rgba(254,248,234,.95)}
+.rfs.rfr h3{color:#a15c00}
+.rfs small{display:block;font-size:7.5pt;color:#6b7680;margin-top:1mm;font-style:italic}
+.rfc{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.rfc>div{border:1px solid #d9e0e5;border-radius:2.5mm;padding:2.2mm 3mm;background:rgba(255,255,255,.92);min-height:16mm}
+.rfc h3{display:flex;align-items:center;gap:2mm;color:#1a1f24;letter-spacing:.04em}
+.rfc h3 i,.rfp figcaption i{font-style:normal;font-size:7pt;font-weight:800;letter-spacing:.12em;color:#fff;padding:.5mm 2mm;border-radius:1mm}
+.rfa h3 i,.rfp.a figcaption i{background:#b42318}
+.rfd h3 i,.rfp.d figcaption i{background:#138a3e}
+.rfa{border-top:.8mm solid #b42318!important}
+.rfd{border-top:.8mm solid #138a3e!important}
+.rfm{color:#8a949c;font-style:italic}
+.rfh{display:flex;align-items:baseline;gap:3mm;font-size:12pt;font-weight:800;color:#0f2a1a;padding-top:1mm}
+.rfh span{font-size:8pt;font-weight:600;color:#6b7680}
+.rfpr{border:1px solid #d9e0e5;border-radius:2.5mm;background:rgba(255,255,255,.95);padding:2mm 2.5mm 2.5mm;break-inside:avoid}
+.rfpl{display:flex;align-items:center;gap:2mm;font-size:9.5pt;font-weight:700;margin-bottom:1.8mm}
+.rfpl b{display:inline-grid;place-items:center;width:5.2mm;height:5.2mm;border-radius:50%;background:#0f2a1a;color:#fff;font-size:7.5pt}
+.rfpp{display:grid;grid-template-columns:minmax(0,1fr) 7mm minmax(0,1fr);align-items:center}
+.rfp{margin:0;min-width:0}
+.rfpi{height:54mm;border-radius:1.8mm;overflow:hidden;background:#eef1f3;display:flex;align-items:center;justify-content:center;border:1px solid #d9e0e5}
+.rfpi img{width:100%;height:100%;object-fit:cover;display:block}
+.rfpi span{font-size:8pt;color:#8a949c;text-align:center;font-style:italic}
+.rfp figcaption{display:flex;align-items:center;justify-content:space-between;gap:2mm;margin-top:1.2mm;font-size:7.5pt;color:#55606a}
+.rfp.d .rfpi{border-color:#9fd3b0}
+.rfar{text-align:center;font-size:13pt;color:#138a3e;font-weight:700}
+.rfe p{font-size:8.5pt;color:#3a434b}
+.rfdt{text-align:right;margin:2mm 0 9mm;font-size:9pt}
+.rfsg{display:flex;gap:6mm}
+.rfsg>div{flex:1;text-align:center;min-width:0}
+.rfsg i{display:block;border-top:1px solid #1a1f24;margin-bottom:1mm}
+.rfsg b{display:block;font-size:8.5pt}
+.rfsg small{display:block;font-size:7.5pt;color:#55606a}
+/* v19: OS em cartão enxuto no celular */
+@media (max-width:820px){
+table.t.osc tbody.og{display:block;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sc);border-radius:12px;margin-bottom:10px;overflow:hidden}
+table.t.osc tbody.og>tr{border:0!important;border-radius:0;margin:0;padding:0;background:transparent!important;box-shadow:none}
+table.t.osc tbody.og>tr>td{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+table.t.osc tr.orow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;padding:11px 12px!important}
+table.t.osc tr.orow>td::before{display:none}
+table.t.osc tr.orow>td br{display:none}
+table.t.osc tr.orow>td:nth-child(1){grid-area:1/1}
+table.t.osc tr.orow>td:nth-child(1) .mut{margin-left:8px}
+table.t.osc tr.orow>td:nth-child(5){grid-area:1/2;text-align:right;font-weight:700}
+table.t.osc tr.orow>td:nth-child(5) .mut{margin-left:4px;font-weight:500}
+table.t.osc tr.orow>td:nth-child(2){grid-area:2/1/3/3;font-size:14px}
+table.t.osc tr.orow>td:nth-child(2) b+.mut,table.t.osc tr.orow>td:nth-child(2) .mut.sm:last-child{margin-left:6px}
+table.t.osc tr.orow>td:nth-child(3),table.t.osc tr.orow>td:nth-child(4){grid-column:1/3;font-size:12px;color:var(--mut)}
+table.t.osc tr.orow>td:nth-child(4)>.mut:last-child::before{content:" · "}
+table.t.osc .dsm::before{content:" · "}
+table.t.osc tr.orow>td:nth-child(6){grid-column:1/3;margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+table.t.osc tr.orow>td:nth-child(6) .pill{white-space:normal}
+table.t.osc tr.orow>td:nth-child(7){grid-column:1/2;display:flex;align-items:center;gap:8px;margin-top:3px}
+table.t.osc tr.orow>td:nth-child(8){grid-column:2/3;align-self:center;font-size:18px}
+table.t.osc tr.odet{display:none}
+table.t.osc tr.odet.open{display:block;border-top:1px dashed var(--line)!important;padding:10px 12px 12px!important}
+table.t.osc .odg{grid-template-columns:1fr;gap:10px}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
 <div class="app" id="app"></div><div id="modal"></div><div id="toast"></div><div id="print"></div><div id="lb"></div>
 <script>
@@ -1476,15 +1608,31 @@ ICO.frota=TICO.frota;ICO.antes='<rect x="3" y="5" width="8" height="14" rx="1.5"
 ICO.backup='<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 8.5 4.5 4.5 0 0 1 17.5 18zM12 11v6m0 0-2.5-2.5M12 17l2.5-2.5"/>';
 const NAV=[["painel","Painel"],["os","Ordens de serviço"],["antes","Antes e Depois"],["oficios","Ofícios"],["termos","Termos"],["frota","Frota"],["abast","Abastecimento"],["cadastros","Cadastros"],["backup","Backup"]];
 const NG={os:"Operação",frota:"Frota",cadastros:"Sistema"};NAV.push(["admin","Administração"]);
+/* 3b: menu no celular. Até 820 px de largura o menu lateral vira uma gaveta (botão ☰ no topo) e aparece uma barra de atalhos embaixo. */
+const MQM=matchMedia("(max-width:820px)"),isMob=()=>MQM.matches;
+const MBI={mais:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+function MBB(){const it=[["painel","Painel"],["os","OS"],["oficios","Ofícios"],["frota","Frota"]],pb=OSPROB();
+ return`<nav class="mbb" aria-label="Atalhos">${it.map(([k,l])=>`<a href="#${k}" class="${ui.v===k?"on":""}"${ui.v===k?' aria-current="page"':""}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${l}</span>${k==="os"&&pb?`<em class="bdg">${pb}</em>`:""}</a>`).join("")}<a href="#" role="button" data-act="mnav" aria-controls="snav" class="${["painel","os","oficios","frota"].includes(ui.v)?"":"on"}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${MBI.mais}</svg><span>Menu</span>${ROLE()==="admin"&&ADMPEND()?`<em class="bdg">${ADMPEND()}</em>`:""}</a></nav>`}
+function MNSYNC(){const o=document.body.classList.contains("mnav");document.querySelectorAll('[data-act="mnav"]').forEach(b=>b.setAttribute("aria-expanded",o));const a=document.getElementById("snav");if(a){if(isMob()&&!o)a.setAttribute("inert","");else a.removeAttribute("inert")}}
+function mnSet(o){if(o&&!isMob())return;const was=document.body.classList.contains("mnav");if(was===o){MNSYNC();return}document.body.classList.toggle("mnav",o);MNSYNC();
+ if(o){mnSet.back=document.activeElement;const a=document.getElementById("snav");if(a){const c=a.querySelector("a.on,a.gp.cur")||a.querySelector("a[href],a.gp");setTimeout(()=>{try{(c||a).focus({preventScroll:true});if(c)c.scrollIntoView({block:"center"})}catch(_){}},60)}}
+ else if(mnSet.back&&mnSet.back.focus&&document.contains(mnSet.back)){try{mnSet.back.focus({preventScroll:true})}catch(_){}}}
+addEventListener("hashchange",()=>mnSet(false));
+document.addEventListener("click",ev=>{const l=ev.target.closest&&ev.target.closest("#snav a[href]");if(l&&document.body.classList.contains("mnav"))setTimeout(()=>mnSet(false),0)});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&document.body.classList.contains("mnav")&&!$("#modal").classList.contains("on")){ev.stopImmediatePropagation();mnSet(false)}},true);
+(MQM.addEventListener?MQM.addEventListener("change",()=>{if(!isMob())document.body.classList.remove("mnav");MNSYNC()}):MQM.addListener(()=>{if(!isMob())document.body.classList.remove("mnav");MNSYNC()}));
+{let x0=null,y0=0;document.addEventListener("touchstart",ev=>{if(!document.body.classList.contains("mnav"))return;const t=ev.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+ document.addEventListener("touchend",ev=>{if(x0==null)return;const t=ev.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);x0=null;if(dx<-60&&dy<50)mnSet(false)},{passive:true})}
 /* 4c: redesenho parcial. Menu lateral e topo só são refeitos quando mudam; o conteúdo troca só dentro do <main>. */
 let RC={};
-function RNDR(asH,hdK,hdH,mainH,fabH){const A=$("#app"),as=A.querySelector(":scope>aside"),mw=A.querySelector(":scope>.mw"),hd=mw&&mw.querySelector(":scope>header"),mn=mw&&mw.querySelector(":scope>main");
- if(!as||!mw||!hd||!mn){A.innerHTML=asH+`<div class="mw">${hdH}<main>${mainH}</main>${fabH}</div>`;RC={a:asH,h:hdK,f:fabH};return}
- if(RC.a!==asH){const ay=as.scrollTop;as.outerHTML=asH;const na=A.querySelector(":scope>aside");if(na)na.scrollTop=ay;RC.a=asH}
- if(RC.h!==hdK){hd.outerHTML=hdH;RC.h=hdK}
+function RNDR(asH,hdK,hdH,mainH,fabH){const A=$("#app"),as=A.querySelector(":scope>aside"),mw=A.querySelector(":scope>.mw"),hd=mw&&mw.querySelector(":scope>header"),mn=mw&&mw.querySelector(":scope>main"),bbH=MBB(),bb=A.querySelector(":scope>.mbb");
+ if(!as||!mw||!hd||!mn||!bb){A.innerHTML=asH+`<div class="mw">${hdH}<main>${mainH}</main>${fabH}</div><div class="mscr" data-act="mnavx" aria-hidden="true"></div>`+bbH;RC={a:asH,h:hdK,f:fabH,b:bbH};MNSYNC();return}
+ if(RC.b!==bbH){bb.outerHTML=bbH;RC.b=bbH}
+ if(RC.a!==asH){const ay=as.scrollTop;as.outerHTML=asH;const na=A.querySelector(":scope>aside");if(na)na.scrollTop=ay;RC.a=asH;MNSYNC()}
+ if(RC.h!==hdK){hd.outerHTML=hdH;RC.h=hdK;MNSYNC()}
  mn.innerHTML=mainH;
  if(RC.f!==fabH){const fb=mw.querySelector(":scope>.fab");if(fb)fb.remove();if(fabH)mw.insertAdjacentHTML("beforeend",fabH);RC.f=fabH}}
-function render(){applyListas();if(!ui.pr)PRMAP();const _m=document.querySelector("main"),_sy=_m?_m.scrollTop:0,_wy=window.scrollY,_same=!!_m&&ui.lv===ui.v&&!ui.anim;ui.fab="";const _mainH=`${admBanner()}${ui.v==="painel"?cnhBanner()+crlvBanner():""}${VIEWS[ui.v]()}`,_fabH=ui.fab?`<div class="fab">${ui.fab}</div>`:"",_asH=`<aside class="${SBCOL()?"col":""}"><div class="brand"><span class="bm bmk">${DMFM(38)}</span><span class="bt">Caaporã/PB<small>Manutenção da frota</small></span></div>${NAV.filter(n=>n[0]!=="admin"||ROLE()==="admin").map(n=>(NG[n[0]]?`<div class="navl">${NG[n[0]]}</div>`:"")+(SUBM[n[0]]?GRPNAV(n):`<a href="#${n[0]}" title="${n[1]}" class="${ui.v===n[0]?"on":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n[0]]}</svg><span class="nl">${n[1]}</span>${n[0]==="admin"&&ADMPEND()?`<em class="bdg">${ADMPEND()}</em>`:""}${n[0]==="os"&&OSPROB()?`<em class="bdg" title="OS com problema">${OSPROB()}</em>`:""}</a>`)).join("")}<button type="button" class="sbt" data-act="sbt" title="Recolher/expandir menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="nl">Recolher menu</span></button></aside>`,_hdF=()=>`<header class="topbar"><span class="tl"><img src="${LOGO}" alt=""></span><div><b>${e(S.cfg.diretoria||"Diretoria de Manutenção da Frota")}</b><small>${e(S.cfg.orgao||"Prefeitura Municipal de Caaporã")} · Controle de manutenção da frota</small></div>${profHtml()}</header>`,_st0=STAT;STAT="\u0001";const _hdK=_hdF();STAT=_st0;const _hdH=_hdF();RNDR(_asH,_hdK,_hdH,_mainH,_fabH);if(ui.anim){const m=$("main");if(m){if(m.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)m.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:320,easing:"cubic-bezier(.2,.7,.2,1)"})}ui.anim=false;ui.cu=true}
+function render(){applyListas();if(!ui.pr)PRMAP();const _m=document.querySelector("main"),_sy=_m?_m.scrollTop:0,_wy=window.scrollY,_same=!!_m&&ui.lv===ui.v&&!ui.anim;ui.fab="";const _mainH=`${admBanner()}${ui.v==="painel"?cnhBanner()+crlvBanner():""}${VIEWS[ui.v]()}`,_fabH=ui.fab?`<div class="fab">${ui.fab}</div>`:"",_asH=`<aside id="snav" aria-label="Menu principal" class="${SBCOL()?"col":""}"><div class="brand"><span class="bm bmk">${DMFM(38)}</span><span class="bt">Caaporã/PB<small>Manutenção da frota</small></span></div>${NAV.filter(n=>n[0]!=="admin"||ROLE()==="admin").map(n=>(NG[n[0]]?`<div class="navl">${NG[n[0]]}</div>`:"")+(SUBM[n[0]]?GRPNAV(n):`<a href="#${n[0]}" title="${n[1]}" class="${ui.v===n[0]?"on":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n[0]]}</svg><span class="nl">${n[1]}</span>${n[0]==="admin"&&ADMPEND()?`<em class="bdg">${ADMPEND()}</em>`:""}${n[0]==="os"&&OSPROB()?`<em class="bdg" title="OS com problema">${OSPROB()}</em>`:""}</a>`)).join("")}<button type="button" class="sbt" data-act="sbt" title="Recolher/expandir menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="nl">Recolher menu</span></button></aside>`,_hdF=()=>`<header class="topbar"><button type="button" class="mbm" data-act="mnav" aria-label="Abrir menu" aria-controls="snav" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="tl"><img src="${LOGO}" alt=""></span><div><b>${e(S.cfg.diretoria||"Diretoria de Manutenção da Frota")}</b><small>${e(S.cfg.orgao||"Prefeitura Municipal de Caaporã")} · Controle de manutenção da frota</small></div>${profHtml()}</header>`,_st0=STAT;STAT="\u0001";const _hdK=_hdF();STAT=_st0;const _hdH=_hdF();RNDR(_asH,_hdK,_hdH,_mainH,_fabH);if(ui.anim){const m=$("main");if(m){if(m.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)m.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:320,easing:"cubic-bezier(.2,.7,.2,1)"})}ui.anim=false;ui.cu=true}
  if(ui.ao){const r=document.querySelector('tr.orow[data-id="'+String(ui.ao).replace(/"/g,"")+'"]');if(r&&r.nextElementSibling)r.nextElementSibling.classList.add("opening");ui.ao=null}
  const cuGo=ui.cu;ui.cu=false;if(FILL[ui.v])FILL[ui.v]();if(cuGo)cuAnim();
  if(_same){const m=$("main");if(m)m.scrollTop=_sy;if(window.scrollY!==_wy)window.scrollTo(0,_wy)}ui.lv=ui.v;
@@ -1515,7 +1663,7 @@ const anSlots=a=>Array.from({length:MAXA},(_,i)=>Object.assign({leg:"",antes:"",
 const anNF=a=>(a.fotos||[]).reduce((n,s)=>n+(s.antes?1:0)+(s.depois?1:0),0);
 const anSit=a=>a.dData&&(a.dDesc||(a.fotos||[]).some(s=>s.depois))?["Completo","ok"]:["Só o antes","wait"];
 function anFill(){const L=S.antes.filter(r=>{const v=veic(r.placa)||{};return hit(ui.q,r.num,r.placa,v.prefixo,vtxt(v),r.servico,r.exec,r.osNum,r.rnome)&&(!ui.f1||anSit(r)[0]===ui.f1)&&(!ui.f2||r.tipo===ui.f2)});
- $("#tbl").innerHTML=L.length?`<table class="t"><tr><th>Registro</th><th>Veículo</th><th>Serviço</th><th>Fotos</th><th>Situação</th><th></th></tr>${L.map(r=>{const v=veic(r.placa)||{},s=anSit(r);return`<tr><td><span class="num">${e(r.num)}</span><br><span class="mut">${fd(r.data)}</span></td><td><b>${e(r.placa)}</b><br><span class="mut">${e(vtxt(v))}${v.sec?" · "+e(v.sec):""}</span></td><td><b>${e(r.tipo)}</b><br><span class="mut">${e((r.servico||"").slice(0,90))}${r.exec?" · "+e(r.exec):""}${r.osNum?" · OS "+e(r.osNum):""}</span></td><td>${anNF(r)}</td><td><span class="pill ${s[1]}">${s[0]}</span>${s[1]==="wait"?'<br><span class="mut">Falta registrar o depois</span>':""}</td><td class="ac">${btn("pan",r.id,"Imprimir")}${btn("ean",r.id,s[1]==="wait"?"Registrar depois":"Editar",s[1]==="wait"?"p":"")}${btn("dan",r.id,"Excluir","d")}</td></tr>`}).join("")}</table>`:empty(S.antes.length?"Nenhum registro encontrado.":"Nenhum registro ainda. Clique em “+ Novo registro” antes de o veículo ir para a reforma.")}
+ $("#tbl").innerHTML=L.length?`<table class="t"><tr><th>Registro</th><th>Veículo</th><th>Serviço</th><th>Fotos</th><th>Situação</th><th></th></tr>${L.map(r=>{const v=veic(r.placa)||{},s=anSit(r);return`<tr><td><span class="num">${e(r.num)}</span><br><span class="mut">${fd(r.data)}</span></td><td><b>${e(r.placa)}</b><br><span class="mut">${e(vtxt(v))}${v.sec?" · "+e(v.sec):""}</span></td><td><b>${e(r.tipo)}</b><br><span class="mut">${e((r.servico||"").slice(0,90))}${r.exec?" · "+e(r.exec):""}${r.osNum?" · OS "+e(r.osNum):""}</span></td><td>${anNF(r)}</td><td><span class="pill ${s[1]}">${s[0]}</span>${s[1]==="wait"?'<br><span class="mut">Falta registrar o depois</span>':""}</td><td class="ac">${btn("pan",r.id,"🖨 Relatório")}${btn("pant",r.id,"Termo")}${btn("ean",r.id,s[1]==="wait"?"Registrar depois":"Editar",s[1]==="wait"?"p":"")}${btn("dan",r.id,"Excluir","d")}</td></tr>`}).join("")}</table>`:empty(S.antes.length?"Nenhum registro encontrado.":"Nenhum registro ainda. Clique em “+ Novo registro” antes de o veículo ir para a reforma.")}
 function anForm(a){const n=!a.id;a=Object.assign({num:nextNum(S.antes),data:hoje(),tipo:TAN[0],km:"",servico:"",exec:"",osNum:"",aData:hoje(),aDesc:"",dData:"",dDesc:"",ress:"",rnome:"",rcargo:"",rmat:""},a);
  AW={sl:anSlots(a),nova:{},rem:[]};
  const body=vlist()+`<datalist id="exl">${S.cred.map(c=>`<option value="${e(c.nome)}">`).join("")}</datalist><datalist id="osl">${S.os.map(o=>`<option value="${e(o.num)}">${e(o.placa+" · "+(o.relato||""))}</option>`).join("")}</datalist>`+
@@ -1525,7 +1673,7 @@ function anForm(a){const n=!a.id;a=Object.assign({num:nextNum(S.antes),data:hoje
  fs("Depois — como ficou (preencha quando o serviço terminar)",fld("dData","Data da conclusão",a.dData,{t:"date",w:"w3"})+fld("dDesc","Estado entregue: o que foi feito e como o veículo ficou",a.dDesc,{t:"area",r:3,w:"w9"}))+
  fs("Ressalvas",fld("ress","Defeitos que já existiam e não fazem parte do serviço (protege quem entrega e quem recebe)",a.ress,{t:"area",r:2,w:"w12"}))+
  fs("Quem recebe o veículo de volta",fld("rnome","Nome",a.rnome,{w:"w6"})+fld("rcargo","Cargo / função",a.rcargo,{w:"w3"})+fld("rmat","Matrícula",a.rmat,{w:"w3"}))+
- fs("Fotos (até "+MAXA+" pares)",`<div class="f w12"><p class="mut" style="margin:0">Cada par tem a foto do <b>antes</b> e a do <b>depois</b>, com uma legenda (ex.: banco do motorista). As imagens são reduzidas automaticamente e saem no anexo fotográfico do termo. Dá para salvar só com o antes e voltar depois para colocar o depois.</p><div id="aph" class="phg"></div></div>`);
+ fs("Fotos (até "+MAXA+" pares)",`<div class="f w12"><p class="mut" style="margin:0">Cada par tem a foto do <b>antes</b> e a do <b>depois</b>, com uma legenda (ex.: banco do motorista). As imagens são reduzidas automaticamente e saem lado a lado no relatório fotográfico, em papel timbrado. Dá para salvar só com o antes e voltar depois para colocar o depois.</p><div id="aph" class="phg"></div></div>`);
  modal((n?"Novo":"Editar")+" registro antes e depois",body,d=>{
   if(!d.placa.trim()){toast("Informe a placa ou o prefixo do veículo.");return false}
   if(!d.aDesc.trim()&&!AW.sl.some(s=>s.antes)){toast("Descreva ou fotografe como o veículo estava antes.");return false}
@@ -1571,9 +1719,30 @@ async function anPrint(a){const v=veic(a.placa)||{},cfg=S.cfg,x=w=>e(w==null?"":
  const pg=pf.map((g,pi)=>`<div class="te">${hdr}<div class="tti">ANEXO FOTOGRÁFICO – REGISTRO Nº ${x(a.num)} · ${x(a.placa)}</div>${g.map((s,k)=>`<div class="apc">Foto ${pi*3+k+1}${s.leg?" – "+x(s.leg):""}</div><div class="apr">${cell(s.a,"ANTES"+(a.aData?" – "+fd(a.aData):""))}${cell(s.d,"DEPOIS"+(a.dData?" – "+fd(a.dData):""))}</div>`).join("")}${pn(pi+2)}</div>`).join("");
  $("#print").innerHTML=p1+pg;
  Promise.all([...$("#print").querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>setTimeout(()=>window.print(),80))}
+/* Relatório fotográfico Antes e Depois, no papel timbrado da prefeitura (mesma área útil do termo do cartão). */
+async function anRel(a){if(!a)return;const v=veic(a.placa)||{},cfg=S.cfg,x=w=>e(w==null?"":w),nl=w=>x(w).replace(/\n/g,"<br>");
+ const MX=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],dl=d=>{const q=(d||"").split("-");return q.length===3?`${+q[2]} de ${MX[+q[1]-1]} de ${q[0]}`:""};
+ const fx=[];for(const sl of anSlots(a).filter(q=>q.antes||q.depois))fx.push({leg:sl.leg,a:sl.antes?await fget(sl.antes):"",d:sl.depois?await fget(sl.depois):""});
+ const I=(l,val,w)=>`<div class="rfi${w?" "+w:""}"><small>${l}</small><b>${val||"—"}</b></div>`;
+ const B=[];
+ B.push(`<div class="rft"><div class="rftm">${DMFM(40)}</div><div class="rftx"><small>Relatório fotográfico de serviço</small><h1>Antes e Depois</h1><span>${x(cfg.diretoria||"Diretoria de Manutenção da Frota")}${cfg.secretaria?" · "+x(cfg.secretaria):""}</span></div><div class="rfn"><small>Registro</small><b>Nº ${x(a.num)}</b><span>${fd(a.data)}</span></div></div>`);
+ B.push(`<div class="rfg">${I("Veículo",`${x(a.placa)}${v.prefixo&&v.prefixo!=="0"&&v.prefixo!==a.placa?" · "+x(v.prefixo):""}`)}${I("Marca / modelo",x(vtxt(v)),"w2")}${I("KM / horímetro",x(a.km))}${I("Secretaria",x(v.sec),"w2")}${I("Tipo de serviço",x(a.tipo),"w2")}${I("Executado por",x(a.exec),"w2")}${I("OS vinculada",x(a.osNum))}${I("Período",(fd(a.aData)||"—")+" → "+(fd(a.dData)||"em andamento"))}</div>`);
+ if(a.servico)B.push(`<div class="rfs"><h3>Serviço realizado</h3><p>${nl(a.servico)}</p></div>`);
+ B.push(`<div class="rfc"><div class="rfa"><h3><i>ANTES</i>Como estava</h3><p>${nl(a.aDesc)||'<span class="rfm">Ver fotos.</span>'}</p></div><div class="rfd"><h3><i>DEPOIS</i>Como ficou</h3><p>${nl(a.dDesc)||'<span class="rfm">'+(a.dData?"Ver fotos.":"Serviço ainda não concluído.")+'</span>'}</p></div></div>`);
+ if(fx.length)B.push(`<h2 class="rfh">Registro fotográfico <span>${fx.length} comparaç${fx.length>1?"ões":"ão"}</span></h2>`);
+ const ph=(src,k,dt)=>`<figure class="rfp ${k}"><div class="rfpi">${src?`<img src="${src}" alt="">`:`<span>${k==="a"?"Sem foto do antes":"Foto do depois<br>ainda não registrada"}</span>`}</div><figcaption><i>${k==="a"?"ANTES":"DEPOIS"}</i>${dt?fd(dt):""}</figcaption></figure>`;
+ fx.forEach((f,i)=>B.push(`<div class="rfpr"><div class="rfpl"><b>${i+1}</b>${x(f.leg)||"Comparação "+(i+1)}</div><div class="rfpp">${ph(f.a,"a",a.aData)}<div class="rfar" aria-hidden="true">➜</div>${ph(f.d,"d",a.dData)}</div></div>`));
+ if(a.ress)B.push(`<div class="rfs rfr"><h3>Ressalvas</h3><p>${nl(a.ress)}</p><small>Defeitos que já existiam e não fazem parte deste serviço.</small></div>`);
+ B.push(`<div class="rfe"><p>Declaramos que as fotografias acima retratam o estado do bem antes e depois do serviço, nas datas informadas.</p><div class="rfdt">Caaporã/PB, ${dl(a.dData||a.data)||"______ de ____________________ de 20____"}.</div><div class="rfsg"><div><i></i><b>${x(cfg.diretor)||"Responsável"}</b><small>${x(cfg.cargo||cfg.diretoria||"")}</small></div><div><i></i><b>${x(a.rnome)||"Recebido por"}</b><small>${[a.rcargo,a.rmat?"mat. "+a.rmat:""].filter(Boolean).map(x).join(" · ")||"Nome e matrícula"}</small></div>${a.exec?`<div><i></i><b>${x(a.exec)}</b><small>Executor do serviço</small></div>`:""}</div></div>`);
+ const AV=(297-41-46)*96/25.4,m=document.createElement("div");m.className="rf rfm0";m.innerHTML=B.map(b=>`<div class="bk">${b}</div>`).join("");document.body.appendChild(m);
+ const hs=[...m.children].map(c=>c.getBoundingClientRect().height);m.remove();
+ const pages=[[]];let used=0;B.forEach((b,i)=>{const lead=/class="rfh"/.test(b)&&i+1<B.length?hs[i+1]:0;if(used+hs[i]+lead>AV&&pages[pages.length-1].length){pages.push([]);used=0}pages[pages.length-1].push(b);used+=hs[i]});
+ const np=pages.length;
+ $("#print").innerHTML=pages.map((p,pi)=>`<div class="cpg rfpg"><img class="bg" src="${TIMB}" alt=""><div class="cbd rf">${np>1?`<div class="rfpn">Registro nº ${x(a.num)} · ${x(a.placa)} · página ${pi+1} de ${np}</div>`:""}${p.map(h=>`<div class="bk">${h}</div>`).join("")}</div></div>`).join("");
+ Promise.all([...$("#print").querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>setTimeout(()=>window.print(),80))}
 ACT.nan=()=>anForm({});
 ACT.ean=id=>anForm(S.antes.find(a=>a.id===id));
-ACT.pan=id=>anPrint(S.antes.find(a=>a.id===id));
+ACT.pan=id=>anRel(S.antes.find(a=>a.id===id));ACT.pant=id=>anPrint(S.antes.find(a=>a.id===id));
 ACT.dan=id=>ask("Excluir este registro antes e depois? As fotos dele também serão apagadas.",()=>{const a=S.antes.find(x=>x.id===id);(a.fotos||[]).forEach(s=>{fdel(s.antes);fdel(s.depois)});S.antes=S.antes.filter(x=>x.id!==id);save();render()});
 ACT.adel=q=>{const[i,k]=q.split("|"),sl=AW.sl[+i],id=sl[k];if(AW.nova[id])delete AW.nova[id];else AW.rem.push(id);sl[k]="";aphRender()};
 
@@ -1620,9 +1789,10 @@ function osFill(){const D=S.osVis==="d";ui.opn=ui.opn||{};
  const a=S.os.filter(o=>{const v=veic(o.placa)||{};return(!ui.hfin||ui.f1||!OSFIN(o))&&(!ui.osIds||ui.osIds.includes(o.id))&&hit(ui.q,o.num,o.placa,v.prefixo,vtxt(v),v.sec,o.cred,o.condutor,o.relato)&&(!ui.f1||stat(o)[0]===ui.f1)&&(!ui.f2||v.sec===ui.f2)}).sort((x,y)=>y.num.localeCompare(x.num));
  const nc=D?6:8;
  $("#tbl").innerHTML=a.length?`<table class="t os osc${D?" osdt":""}"><thead><tr><th>OS</th><th>Veículo</th><th>Secretaria</th><th>Credenciado / tipo</th><th class="r">Valor</th><th>Situação</th>${D?"":"<th>Etapas</th><th></th>"}</tr></thead>${a.map((o,i)=>{const v=veic(o.placa)||{},al=alertasK(o),op=D||!!ui.opn[o.id],g=gasto(o),nf=o.vNf!==""&&o.vNf!=null;
- return`<tbody class="og z${i%2} st-${stat(o)[1]}"><tr class="orow${op?" open":""}"${D?"":` data-act="oex"`} data-id="${e(o.id)}"><td><span class="num">${e(o.num)}</span><br><span class="mut sm">${fd(o.abertura)}</span></td><td><b>${e(o.placa)||'<span class="mut">sem placa</span>'}</b>${D&&v.prefixo&&v.prefixo!=="0"&&v.prefixo!==o.placa?` <span class="mut sm">${e(v.prefixo)}</span>`:""}<br><span class="mut sm">${e(vtxt(v))}</span></td><td class="sm" title="${e(v.sec||"")}">${e(secAb(v.sec))}</td><td class="sm">${e(o.cred)||'<span class="mut">sem credenciado</span>'}<br><span class="mut">${e(o.tipo)}</span></td><td class="r">${nf?`<span title="Valor da NF">${money(o.vNf)}</span><br><span class="mut sm">NF</span>`:g?money(g):"–"}</td><td>${pill(o)}<br><span class="mut sm">${dias(o)!==""?dias(o)+" dia(s)":""}${D?dsum(o):""}</span>${al.length?`<span class="alc ${al.some(x=>x.k==="bad")?"bad":"wait"}" title="${e(al.map(x=>x.t).join("; "))}">${al.length} alerta${al.length>1?"s":""}</span>`:""}</td>${D?"":`<td><span class="sds">${stDots(o)}</span>${stNext(o)}</td><td class="chv">${op?"▾":"▸"}</td>`}</tr>
+ return`<tbody class="og z${i%2} st-${stat(o)[1]}"><tr class="orow${op?" open":""}"${D?"":` data-act="oex"`} data-id="${e(o.id)}"><td><span class="num">${e(o.num)}</span><br><span class="mut sm">${fd(o.abertura)}</span></td><td><b>${e(o.placa)||'<span class="mut">sem placa</span>'}</b>${D&&v.prefixo&&v.prefixo!=="0"&&v.prefixo!==o.placa?` <span class="mut sm">${e(v.prefixo)}</span>`:""}<br><span class="mut sm">${e(vtxt(v))}</span></td><td class="sm" title="${e(v.sec||"")}">${e(secAb(v.sec))}</td><td class="sm">${e(o.cred)||'<span class="mut">sem credenciado</span>'}<br><span class="mut">${e(o.tipo)}</span></td><td class="r">${nf?`<span title="Valor da NF">${money(o.vNf)}</span><br><span class="mut sm">NF</span>`:g?money(g):"–"}</td><td>${pill(o)}<br><span class="mut sm">${dias(o)!==""?dias(o)+" dia(s)":""}${D?`<span class="dsm">${dsum(o)}</span>`:""}</span>${al.length?`<span class="alc ${al.some(x=>x.k==="bad")?"bad":"wait"}" title="${e(al.map(x=>x.t).join("; "))}">${al.length} alerta${al.length>1?"s":""}</span>`:""}</td>${D?"":`<td><span class="sds">${stDots(o)}</span>${stNext(o)}</td><td class="chv">${op?"▾":"▸"}</td>`}</tr>
 <tr class="odet${op?" open":""}"><td colspan="${nc}" data-l="">${osDet(o)}</td></tr></tbody>`}).join("")}</table>`:empty(S.os.length?"Nenhuma OS encontrada.":"Nenhuma OS ainda.")}
 ACT.opr=id=>{const o=S.os.find(x=>x.id===id);if(!o)return;ask(SEMEMP(o)?"Marcar esta OS como PRONTA? Ela não precisa de empenho, então será encerrada com conclusão hoje ("+fd(hoje())+"). Você pode ajustar depois em “Editar dados”.":"Marcar esta OS como pronta? A data de conclusão será hoje ("+fd(hoje())+") e ela seguirá para NF, liquidação e pagamento. Se o serviço não precisou de empenho, mude “Vai precisar de empenho?” para NÃO em “Editar dados”.",()=>{o.dConc=hoje();save();render();toast(SEMEMP(o)?"OS pronta e encerrada.":"OS marcada como pronta.")})};
+ACT.mnav=()=>mnSet(!document.body.classList.contains("mnav"));ACT.mnavx=()=>mnSet(false);
 ACT.ovis=()=>{S.osVis=S.osVis==="d"?"c":"d";save();render()};
 ACT.oex=id=>{ui.opn=ui.opn||{};ui.ao=ui.opn[id]?null:id;ui.opn[id]=!ui.opn[id];const tr=[...document.querySelectorAll("tr.orow")].find(r=>r.dataset.id===id);if(!tr)return;tr.classList.toggle("open",ui.opn[id]);const d=tr.nextElementSibling;if(d)d.classList.toggle("open",ui.opn[id]);const c=tr.querySelector(".chv");if(c)c.textContent=ui.opn[id]?"▾":"▸"};
 function apMatrix(){const ks=flatKeys(DIAG);let g="";const rows=ks.map((k,i)=>{const p=k.indexOf(" – "),gr=k.slice(0,p),it=k.slice(p+3),a=apOf(k);let h="";if(gr!==g){g=gr;h=`<tr class="gh"><td colspan="${FAMS.length+1}">${e(gr)}</td></tr>`}return h+`<tr><td>${e(it)}</td>${FAMS.map(f=>`<td><input type="checkbox" data-ap="${i}" data-f="${f[0]}" ${a.includes(f[0])?"checked":""} aria-label="${e(it)} – ${e(f[1])}"></td>`).join("")}</tr>`}).join("");
@@ -1691,7 +1861,7 @@ const SB_URL="https://bpersdgzmkuemklluvpw.supabase.co",SB_KEY="eyJhbGciOiJIUzI1
 let sb=null,ME=null,PROF=null,SV=0,CAN=false,STAT="",ADM=[],PT=null,PUSHING=false,PEND=false;
 const FB=()=>sb.storage.from("arquivos"),ROLE=()=>{const c=PROF?PROF.cargo:"";return c==="admin_geral"?"admin":c==="gestor"?"operador":c==="visitante"?"consulta":c};const GERAL=()=>!!PROF&&PROF.cargo==="admin_geral";
 const CARGOS={pendente:"Sem acesso",visitante:"Visitante (só visualiza)",gestor:"Gestor (visualiza e edita)",admin:"Administrador (edita e muda cargos)",admin_geral:"Administrador geral"};
-const RO=["close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","pfm","sbt","tema","gs","sg","abw","abp","abww","abpp","abmes","ofp","vcc","ccb","cco","recarregar"];
+const RO=["pant","mnav","mnavx","close","leg","op","hist","phist","csvi","csvp","csvo","csvt","bk","gobk","ovis","oex","ofv","pt","pcc","pan","sair","pfm","sbt","tema","gs","sg","abw","abp","abww","abpp","abmes","ofp","vcc","ccb","cco","recarregar"];
 const podeAct=a=>{const r=ROLE();if(r==="admin")return true;if(r==="operador"){if(["rs","rz"].includes(a)){toast("Só o administrador pode importar dados.");return false}return true}if(RO.includes(a))return true;toast("Seu acesso é só de consulta.");return false};
 const setSt=s=>{STAT=s;const el=$("#sbst");if(el)el.textContent=s};
 const footHtml=()=>`<div class="side-foot"><b>${e(PROF.nome||ME.email)}</b><br><span>${e(CARGOS[PROF.cargo])}</span><br><span id="sbst">${e(STAT||"Conectado ao banco")}</span><br><button class="s" data-act="sair" style="margin-top:6px">Sair</button></div>`;
@@ -1701,7 +1871,7 @@ const subCnt=(g,k)=>g==="cadastros"?0:g==="oficios"?(S.ofic||[]).filter(r=>r.kin
 const subCur=k=>k==="oficios"?(ui.otab||"emp"):k==="cadastros"?(ui.tab||"cred"):(ui.ttab||"entrega");
 const SUBNAV=n=>{const M=SUBM[n[0]],cur=ui.v===n[0]?subCur(n[0]):"",o=!!(ui.sg&&ui.sg[n[0]]);return`<div class="snvw${o?" open":""}" id="snv-${n[0]}"><div class="snvi"><div class="snv">${M.map(x=>{const c=subCnt(n[0],x[0]);return`<a href="#${x[1]}" class="${x[0]===cur?"on":""}">${x[2]}${c?`<em class="snc">${c}</em>`:""}</a>`}).join("")}</div></div></div>`};
 const GRPNAV=n=>{const o=!!(ui.sg&&ui.sg[n[0]]);return`<a role="button" tabindex="0" title="${n[1]}" data-act="sg" data-id="${n[0]}" aria-expanded="${o}" class="gp${ui.v===n[0]?" cur":""}${o?" open":""}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n[0]]}</svg><span class="nl">${n[1]}</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`+SUBNAV(n)};
-ACT.sg=k=>{const M=SUBM[k];if(!M)return;ui.sg=ui.sg||{};const as=document.querySelector("aside");if(as&&as.classList.contains("col")){location.hash=ui.v===k?"#"+(M.find(x=>x[0]===subCur(k))||M[0])[1]:"#"+M[0][1];return}const o=!ui.sg[k];Object.keys(ui.sg).forEach(x=>{if(x!==k&&ui.sg[x]){ui.sg[x]=false;const hx=document.querySelector('aside .gp[data-id="'+x+'"]'),wx=document.getElementById("snv-"+x);if(hx){hx.classList.remove("open");hx.setAttribute("aria-expanded",false)}if(wx)wx.classList.remove("open")}});ui.sg[k]=o;const h=document.querySelector('aside .gp[data-id="'+k+'"]'),w=document.getElementById("snv-"+k);if(h){h.classList.toggle("open",o);h.setAttribute("aria-expanded",o)}if(w)w.classList.toggle("open",o)};
+ACT.sg=k=>{const M=SUBM[k];if(!M)return;ui.sg=ui.sg||{};const as=document.querySelector("aside");if(as&&as.classList.contains("col")&&!isMob()){location.hash=ui.v===k?"#"+(M.find(x=>x[0]===subCur(k))||M[0])[1]:"#"+M[0][1];return}const o=!ui.sg[k];Object.keys(ui.sg).forEach(x=>{if(x!==k&&ui.sg[x]){ui.sg[x]=false;const hx=document.querySelector('aside .gp[data-id="'+x+'"]'),wx=document.getElementById("snv-"+x);if(hx){hx.classList.remove("open");hx.setAttribute("aria-expanded",false)}if(wx)wx.classList.remove("open")}});ui.sg[k]=o;const h=document.querySelector('aside .gp[data-id="'+k+'"]'),w=document.getElementById("snv-"+k);if(h){h.classList.toggle("open",o);h.setAttribute("aria-expanded",o)}if(w)w.classList.toggle("open",o)};
 document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches("aside a.gp")){ev.preventDefault();ev.target.click()}});
 function cuAnim(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;document.querySelectorAll("main .kpi b,main #pn b,main .abk b").forEach(el=>{const t=el.textContent.trim(),m=t.match(/^(R\$\s)?(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?$/);if(!m)return;const money=!!m[1],dec=m[3]?m[3].length:(money?2:0),to=parseFloat(m[2].replace(/\./g,"")+(m[3]?"."+m[3]:""));if(!to)return;const t0=performance.now(),f=n=>(money?"R$ ":"")+n.toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec}),st=now=>{const p=Math.min(1,(now-t0)/800);el.textContent=f(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);else el.textContent=t};el.textContent=f(0);requestAnimationFrame(st)})}
 const SBCOL=()=>{try{return localStorage.getItem("sbcol")==="1"}catch(_){return false}};
