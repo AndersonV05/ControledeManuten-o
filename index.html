@@ -592,6 +592,7 @@ aside::-webkit-scrollbar{display:none}}
 .dg:has(input[value="N/A"]:checked){background:rgba(100,116,139,.09)}
 .dg .chips span{min-width:74px;text-align:center}
 /* v15: cards de ofícios menores e várias páginas */
+.ofsg{font-size:11px;line-height:1.3;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .ofg{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}
 .ofc{border-radius:12px}
 .oft{flex-direction:column;align-items:stretch;gap:0}
@@ -1306,8 +1307,17 @@ const NCARD=3;
 const ccFiles=c=>c.files||[];
 const ccSit=c=>ccFiles(c).length?["Assinado","ok"]:c.impr?["Aguardando assinatura","wait"]:["Não impresso","new"];
 const ccSits=["Aguardando assinatura","Assinado","Não impresso"];
+/* nome curto da secretaria para o cartão: sigla quando conhecida, senão o nome sem "Secretaria de" */
+const secSig=s0=>{const s=String(s0||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();if(!s.trim())return"";
+ const sub=[["CONSELHO TUTELAR","Conselho Tutelar"],["CRIANCA FELIZ","Criança Feliz"],["BOLSA FAMILIA","Bolsa Família"],["SAMU","SAMU"],["RADIOTERAPIA","Radioterapia"],["FUNDO UNICO","FUS"],["TRANSPORTE ESCOLAR","Transporte Escolar"]].find(x=>s.includes(x[0])),su=sub?" – "+sub[1]:"";
+ if(/AGRICULTURA/.test(s))return"SEMAAP"+su;
+ if(/DESENV\S*\s+HUMANO/.test(s))return"SEDHIS"+su;
+ if(/INFRAESTRUTURA|SERVICOS URBANOS/.test(s))return"SESUT"+su;
+ if(/SAUDE/.test(s))return"Saúde"+su;
+ if(/EDUCACAO/.test(s))return"Educação"+su;
+ const r=secAb(s0).split(/\s+[–-]\s*/)[0].toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\s(D[aeo]s?|E)\s/g,m=>m.toLowerCase());return r+su};
 const ccCard=c=>{const s=ccSit(c),F=ccFiles(c),th=F.find(f=>f.thumb||f.mime!=="application/pdf"),ext=c.orig==="externo",pl=[...new Set((c.cards||[]).map(k=>k.p).filter(Boolean))].join(" · ");
- return`<article class="ofc ccc${s[1]==="ok"?" ok":""}"><div class="oft"><b title="${e(c.mnome)}">${e(c.mnome||"(sem nome)")}</b><span>${fd(c.data)}</span></div><div class="ofs" title="${e(c.orgao||"")}">${e(pl||secAb(c.orgao)||"")||"&nbsp;"}</div><div class="ofp" data-act="vcc" data-id="${e(c.id)}" title="${F.length?"Clique para ampliar":"Clique para ver os dados"}">${th?`<img data-fid="${e(th.thumb||th.file)}" alt="">`:`<div class="ofe">${F.length?"PDF anexado":s[1]==="wait"?"Aguardando o escaneado assinado":"Ainda não impresso"}</div>`}${F.length>1?`<span class="ofn">${F.length} págs</span>`:""}</div><div class="ofst"><span class="pill ${s[1]}">${s[1]==="ok"?"✓ ":""}${s[0]}</span></div><div class="ofa">${F.length?btn("acc",c.id,"+ Páginas","sg"):ext?btn("acc",c.id,"⬆ Anexar","p sg"):c.impr?btn("acc",c.id,"⬆ Anexar assinado","p sg"):btn("pcc",c.id,"🖨 Imprimir","p sg")}${btn("ecc",c.id,"Editar")}${btn("dcc",c.id,"Excluir","d")}</div></article>`};
+ return`<article class="ofc ccc${s[1]==="ok"?" ok":""}"><div class="oft"><b title="${e(c.mnome)}">${e(c.mnome||"(sem nome)")}</b><span>${fd(c.data)}</span></div><div class="ofsg" title="${e(c.orgao||"")}">${e(secSig(c.orgao))||"&nbsp;"}</div><div class="ofs"${pl?` title="${e(pl)}"`:""}>${e(pl)||"&nbsp;"}</div><div class="ofp" data-act="vcc" data-id="${e(c.id)}" title="${F.length?"Clique para ampliar":"Clique para ver os dados"}">${th?`<img data-fid="${e(th.thumb||th.file)}" alt="">`:`<div class="ofe">${F.length?"PDF anexado":s[1]==="wait"?"Aguardando o escaneado assinado":"Ainda não impresso"}</div>`}${F.length>1?`<span class="ofn">${F.length} págs</span>`:""}</div><div class="ofst"><span class="pill ${s[1]}">${s[1]==="ok"?"✓ ":""}${s[0]}</span></div><div class="ofa">${F.length?btn("acc",c.id,"+ Páginas","sg"):ext?btn("acc",c.id,"⬆ Anexar","p sg"):c.impr?btn("acc",c.id,"⬆ Anexar assinado","p sg"):btn("pcc",c.id,"🖨 Imprimir","p sg")}${btn("ecc",c.id,"Editar")}${btn("dcc",c.id,"Excluir","d")}</div></article>`};
 function cartaoFill(){const el=$("#tbl");if(!el)return;const a=S.cartoes.filter(c=>hit(ui.q,c.mnome,c.mmat,c.rnome,c.orgao,(c.cards||[]).map(k=>k.n+" "+k.p+" "+k.f).join(" "))&&(!ui.f1||ccSit(c)[0]===ui.f1));
  if(!a.length){el.innerHTML=empty(S.cartoes.length?"Nenhum termo encontrado.":"Nenhum termo do cartão ainda. Clique em “+ Novo termo do cartão” ou em “Enviar termo escaneado”.");return}
  const g={};a.forEach(c=>{const m=(c.data||"").slice(0,7);(g[m]=g[m]||[]).push(c)});
