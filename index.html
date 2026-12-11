@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8">
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="preconnect" href="https://bpersdgzmkuemklluvpw.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>DMF Caaporã – Controle de Manutenção da Frota</title>
@@ -1115,9 +1115,13 @@ table.t.osc .odg{grid-template-columns:1fr;gap:10px}
 .ccd small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:2px}
 .ccd b{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
 .dlg .df{flex-wrap:wrap}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
+#bootl{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg,#fff);color:var(--mut,#666);font:14px system-ui,sans-serif;transition:opacity .25s}#bootl.off{opacity:0;pointer-events:none}#bootl i{width:38px;height:38px;border-radius:50%;border:4px solid rgba(127,127,127,.25);border-top-color:var(--pri,#138a3e);animation:bootg .8s linear infinite}@keyframes bootg{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#bootl i{animation-duration:2.4s}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body><div id="bootl" role="status" aria-live="polite"><i></i><span id="bootm">Carregando o sistema…</span></div>
 <div class="app" id="app"></div><div id="modal"></div><div id="toast"></div><div id="print"></div><div id="lb"></div>
 <script>
+const bootMsg=t=>{const m=document.getElementById("bootm");if(m)m.textContent=t};
+const bootFim=()=>{const b=document.getElementById("bootl");if(!b||b.classList.contains("off"))return;b.classList.add("off");setTimeout(()=>b.remove(),300)};
+setTimeout(bootFim,25e3);
 try{const t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(_){}
 
 const SEED={"frota": [], "cred": [], "secs": ["FUNDO MUNICIPAL DE SAUDE - FMS", "SECRETARIA DE ADMINISTRAÇÃO", "SECRETARIA DE AGRICULTURA PECUARIA E PESCA", "SECRETARIA DE DESENV. HUMANO E INCL. SOCIAL", "SECRETARIA DE EDUCACAO", "SECRETARIA DE INFRAESTRUTURA", "SECRETARIA DE PROMOCAO DE EVENTOS", "SECRETARIA MUNICIPAL DE ESPORTES E LAZER", "SEFIP-SECRETARIA DE FINANÇAS E PLANEJAMENTO", "SEMOU-OBRAS E URBANISMOS"], "cfg": {"orgao": "Prefeitura Municipal de Caaporã/PB", "secretaria": "Secretaria de Serviços Urbanos e Transporte – SESUT", "diretoria": "Diretoria de Manutenção de Frota", "diretor": "Nilton Gome da Silva", "cargo": "Diretor de Manutenção de Frota e Fiscal do Credenciamento", "matricula": "", "ano": 2026, "sufixo": "DMF"}, "os": [], "_lote1": 1, "_lote2": 1, "_frota1": 1};
@@ -1303,40 +1307,41 @@ const ccFiles=c=>c.files||[];
 const ccSit=c=>ccFiles(c).length?["Assinado","ok"]:c.impr?["Aguardando assinatura","wait"]:["Não impresso","new"];
 const ccSits=["Aguardando assinatura","Assinado","Não impresso"];
 const ccCard=c=>{const s=ccSit(c),F=ccFiles(c),th=F.find(f=>f.thumb||f.mime!=="application/pdf"),ext=c.orig==="externo",pl=[...new Set((c.cards||[]).map(k=>k.p).filter(Boolean))].join(" · ");
- return`<article class="ofc ccc${s[1]==="ok"?" ok":""}"><div class="oft"><b title="${e(c.mnome)}">${e(c.mnome||"(sem nome)")}</b><span>${fd(c.data)}</span></div><div class="ofs" title="${e(c.orgao||"")}">${e(pl||secAb(c.orgao)||"")||"&nbsp;"}</div><div class="ofp" data-act="vcc" data-id="${e(c.id)}" title="${F.length?"Clique para ampliar":"Clique para ver os dados"}">${th?`<img data-fid="${e(th.thumb||th.file)}" alt="">`:`<div class="ofe">${F.length?"PDF anexado":s[1]==="wait"?"Aguardando o escaneado assinado":"Ainda não impresso"}</div>`}${F.length>1?`<span class="ofn">${F.length} págs</span>`:""}</div><div class="ofst"><span class="pill ${s[1]}">${s[1]==="ok"?"✓ ":""}${s[0]}</span></div><div class="ofa">${F.length?"":ext?btn("acc",c.id,"⬆ Anexar","p sg"):c.impr?btn("acc",c.id,"⬆ Anexar assinado","p sg"):btn("pcc",c.id,"🖨 Imprimir","p sg")}${btn("ecc",c.id,"Editar")}${btn("dcc",c.id,"Excluir","d")}</div></article>`};
+ return`<article class="ofc ccc${s[1]==="ok"?" ok":""}"><div class="oft"><b title="${e(c.mnome)}">${e(c.mnome||"(sem nome)")}</b><span>${fd(c.data)}</span></div><div class="ofs" title="${e(c.orgao||"")}">${e(pl||secAb(c.orgao)||"")||"&nbsp;"}</div><div class="ofp" data-act="vcc" data-id="${e(c.id)}" title="${F.length?"Clique para ampliar":"Clique para ver os dados"}">${th?`<img data-fid="${e(th.thumb||th.file)}" alt="">`:`<div class="ofe">${F.length?"PDF anexado":s[1]==="wait"?"Aguardando o escaneado assinado":"Ainda não impresso"}</div>`}${F.length>1?`<span class="ofn">${F.length} págs</span>`:""}</div><div class="ofst"><span class="pill ${s[1]}">${s[1]==="ok"?"✓ ":""}${s[0]}</span></div><div class="ofa">${F.length?btn("acc",c.id,"+ Páginas","sg"):ext?btn("acc",c.id,"⬆ Anexar","p sg"):c.impr?btn("acc",c.id,"⬆ Anexar assinado","p sg"):btn("pcc",c.id,"🖨 Imprimir","p sg")}${btn("ecc",c.id,"Editar")}${btn("dcc",c.id,"Excluir","d")}</div></article>`};
 function cartaoFill(){const el=$("#tbl");if(!el)return;const a=S.cartoes.filter(c=>hit(ui.q,c.mnome,c.mmat,c.rnome,c.orgao,(c.cards||[]).map(k=>k.n+" "+k.p+" "+k.f).join(" "))&&(!ui.f1||ccSit(c)[0]===ui.f1));
  if(!a.length){el.innerHTML=empty(S.cartoes.length?"Nenhum termo encontrado.":"Nenhum termo do cartão ainda. Clique em “+ Novo termo do cartão” ou em “Enviar termo escaneado”.");return}
  const g={};a.forEach(c=>{const m=(c.data||"").slice(0,7);(g[m]=g[m]||[]).push(c)});
  el.innerHTML=Object.keys(g).sort().reverse().map(m=>{const A=g[m].sort((x,y)=>(y.data||"").localeCompare(x.data||"")||(x.mnome||"").localeCompare(y.mnome||"")),ok=A.filter(c=>ccSit(c)[1]==="ok").length;return`<section class="ofm"><div class="ofh"><h3>${e(mesNome(m))}</h3><span class="mut">${A.length} termo(s) · <b>${ok}</b> assinado(s) · ${A.length-ok} pendente(s)</span></div><div class="ofg">${A.map(ccCard).join("")}</div></section>`}).join("");hidrata()}
-const ccArq=(req,tem)=>`<div class="f w12"><span>${req?"Termo assinado e escaneado (PDF ou foto). Obrigatório.":tem?"Trocar o escaneado assinado (opcional). O arquivo atual é substituído.":"Escaneado assinado (opcional). Se ainda não assinou, imprima e anexe depois."} Pode escolher várias páginas, na ordem certa.</span><input type="file" name="arq" accept="image/*,application/pdf" multiple ${req?"required":""}></div>`;
-async function ccAnexa(c,fl){const F=[];let warn=false;toast("Processando "+fl.length+" arquivo(s)…");
+const ccArq=(req,ex)=>{ex=ex||[];return`<div class="f w12"><span>${ex.length?"Adicionar páginas (opcional). As novas entram depois das "+ex.length+" que já estão anexadas.":req?"Termo assinado e escaneado (PDF ou foto). Obrigatório.":"Escaneado assinado (opcional). Se ainda não assinou, imprima e anexe depois."} Pode escolher várias páginas de uma vez, na ordem certa.</span><input type="file" name="arq" accept="image/*,application/pdf" multiple ${req&&!ex.length?"required":""}>${ex.length?`<div class="ofx">${ex.map((f,i)=>`<label><input type="checkbox" data-ccrm="${i}"> Remover página ${i+1}: ${e(f.nome||"arquivo")}</label>`).join("")}</div>`:""}</div>`};
+const ccRm=()=>[...document.querySelectorAll("#mf input[data-ccrm]:checked")].map(x=>+x.dataset.ccrm);
+async function ccAnexa(c,fl,rm){rm=rm||[];const F=[];let warn=false;if(fl.length)toast("Processando "+fl.length+" arquivo(s)…");
  for(const f of fl){try{const x=await ofProc(f),o={file:"cc"+uid(),thumb:x.thumb?"ct"+uid():"",mime:x.mime,nome:f.name};await fput(o.file,x.data);if(o.thumb)await fput(o.thumb,x.thumb);else if(x.mime==="application/pdf")warn=true;F.push(o)}catch(x){toast("Não consegui salvar "+f.name+". Use PDF ou foto (JPG/PNG) e confira a internet.");F.forEach(o=>{fdel(o.file);fdel(o.thumb)});return false}}
- ccFiles(c).forEach(o=>{fdel(o.file);fdel(o.thumb)});c.files=F;c.dAnexo=hoje();return warn?"warn":true}
+ const K=ccFiles(c).filter((o,i)=>{if(rm.includes(i)){fdel(o.file);fdel(o.thumb);return false}return true});c.files=K.concat(F);if(F.length)c.dAnexo=hoje();return warn?"warn":true}
 function cartaoForm(t,ext){const n=!t.id;ext=n?!!ext:t.orig==="externo";const last=S.cartoes[0]||{};
  t=Object.assign({data:hoje(),mcargo:CART_DEF.mcargo,rnome:CART_DEF.rnome,rcargo:CART_DEF.rcargo,rmat:(last.rnome===CART_DEF.rnome&&last.rmat)||"",cards:[]},t);
  const cr=Array.from({length:NCARD},(_,i)=>{const k=t.cards[i]||(i===0?{f:CART_DEF.forn}:{});return fld("cf"+i,"Fornecedor "+(i+1),k.f||"",{w:"w3"})+fld("cn"+i,"Número do cartão "+(i+1),k.n||"",{w:"w5"})+fld("cp"+i,"Placa do veículo vinculado",k.p||"",{l:"vl",w:"w4",a:'style="text-transform:uppercase"'})}).join("");
  const body=vlist()+(ext?`<p class="mut" style="margin:0 0 12px">Use quando o termo foi feito e assinado fora do sistema. Preencha os dados básicos para achar o termo depois e anexe o arquivo escaneado.</p>`:"")+fs("Termo",fld("data",ext?"Data do termo":"Data (sai impressa no termo)",t.data,{t:"date",w:"w4",a:"required"}))+
  `<datalist id="ccsec">${S.secs.map(x=>`<option value="${e(x)}">`).join("")}</datalist>`+fs("Identificação do motorista",fld("mnome","Nome",t.mnome||"",{w:"w6",a:"required"})+fld("mcargo","Cargo",t.mcargo,{w:"w3"})+fld("mmat","Matrícula",t.mmat||"",{w:"w3"})+fld("orgao","Órgão (secretaria do motorista)",t.orgao||CART_DEF.orgao,{l:"ccsec",w:"w12"}))+
  fs("Identificação do responsável pela frota <small style=\"font-weight:400;text-transform:none;letter-spacing:0\">(já vem preenchido; pode alterar)</small>",fld("rnome","Nome",t.rnome,{w:"w6"})+fld("rcargo","Cargo",t.rcargo,{w:"w3"})+fld("rmat","Matrícula",t.rmat,{w:"w3"}))+
- fs("1. Cartão recebido (preencha só as linhas necessárias)",cr)+fs(ext?"Arquivo":"Escaneado assinado",ccArq(ext&&n,ccFiles(t).length));
+ fs("1. Cartão recebido (preencha só as linhas necessárias)",cr)+fs(ext?"Arquivo":"Escaneado assinado",ccArq(ext&&n,ccFiles(t)));
  modal((n?(ext?"Enviar termo do cartão escaneado":"Novo termo de responsabilidade do cartão"):"Editar termo do cartão"),body,d=>{
   const cards=Array.from({length:NCARD},(_,i)=>({f:d["cf"+i].trim(),n:d["cn"+i].trim(),p:(veic(d["cp"+i])||{placa:d["cp"+i].trim().toUpperCase()}).placa})).filter(k=>k.n);
-  const fl=[...$("#mf").elements.arq.files];
+  const fl=[...$("#mf").elements.arq.files],rm=ccRm();
   if(!d.mnome.trim()||!cards.length){toast("Informe o nome do motorista e o número de ao menos um cartão.");return false}
   if(ext&&n&&!fl.length){toast("Escolha o arquivo escaneado do termo.");return false}
   const o=Object.assign({},t,d,{id:t.id||uid(),cards,orig:ext?"externo":"sistema"});for(let i=0;i<NCARD;i++){delete o["cf"+i];delete o["cn"+i];delete o["cp"+i]}delete o.arq;delete o.secr;delete o.gnome;delete o.gcargo;delete o.gfunc;
-  (async()=>{let r=true;if(fl.length){r=await ccAnexa(o,fl);if(!r&&n&&ext)return}
+  (async()=>{let r=true;if(fl.length||rm.length){r=await ccAnexa(o,fl,rm);if(!r&&n&&ext)return}
    if(n)S.cartoes.unshift(o);else S.cartoes[S.cartoes.findIndex(x=>x.id===o.id)]=o;
    save();render();toast(r==="warn"?"Termo salvo. A miniatura do PDF precisa de internet, mas o arquivo foi guardado.":fl.length&&r?"Termo do cartão salvo com o escaneado.":"Termo do cartão salvo.")})();return true},{xl:1})}
 function cartaoAnexo(c){if(!c)return;const tem=ccFiles(c).length;
- modal((tem?"Trocar":"Anexar")+" termo assinado – "+e(c.mnome),`<p class="mut" style="margin:0 0 12px">Escaneie ou fotografe o termo depois de assinado pelo motorista e pelo gestor do contrato e anexe aqui.</p>`+ccArq(true,tem),()=>{const fl=[...$("#mf").elements.arq.files];if(!fl.length){toast("Escolha o arquivo.");return false}
-  (async()=>{const r=await ccAnexa(c,fl);if(!r)return;save();render();toast(r==="warn"?"Anexado. A miniatura do PDF precisa de internet, mas o arquivo foi guardado.":"Termo assinado anexado.")})();return true},{ok:"Anexar"})}
+ modal((tem?"Páginas do termo assinado – ":"Anexar termo assinado – ")+e(c.mnome),`<p class="mut" style="margin:0 0 12px">Escaneie ou fotografe o termo depois de assinado pelo motorista e pelo gestor do contrato e anexe aqui.</p>`+ccArq(true,ccFiles(c)),()=>{const fl=[...$("#mf").elements.arq.files],rm=ccRm();if(!fl.length&&!rm.length){toast(tem?"Escolha as páginas novas ou marque alguma para remover.":"Escolha o arquivo.");return false}
+  (async()=>{const r=await ccAnexa(c,fl,rm);if(!r)return;save();render();const N=ccFiles(c).length;toast(r==="warn"?"Anexado. A miniatura do PDF precisa de internet, mas o arquivo foi guardado.":"Salvo. O termo tem "+N+(N>1?" páginas.":" página."))})();return true},{ok:tem?"Salvar":"Anexar"})}
 async function ccBaixa(c,i){const f=ccFiles(c)[i];if(!f)return;const d=await fget(f.file);if(!d)return toast("Arquivo não encontrado.");const ext=f.mime==="application/pdf"?".pdf":".jpg",nm=("termo-cartao-"+(c.mnome||"motorista")+"-"+(c.data||"")).replace(/[^\wÀ-ú-]+/g,"-")+(ccFiles(c).length>1?"-pag"+(i+1):"")+ext;
  const a=document.createElement("a");a.href=URL.createObjectURL(d2b(d));a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 function cartaoVer(c){if(!c)return;const F=ccFiles(c),s=ccSit(c),ext=c.orig==="externo",D=(l,v)=>`<div><small>${l}</small><b>${v||"—"}</b></div>`;
  const det=`<div class="ccd">${D("Motorista",e(c.mnome))}${D("Matrícula",e(c.mmat))}${D("Cargo",e(c.mcargo))}${D("Órgão",e(c.orgao||CART_DEF.orgao))}${D("Data do termo",fd(c.data))}${D("Situação",`<span class="pill ${s[1]}">${s[0]}</span>`)}${D("Responsável pela frota",e(c.rnome)+(c.rcargo?` <span class="mut">· ${e(c.rcargo)}</span>`:""))}${D("Cartão(ões)",(c.cards||[]).map(k=>`${e(k.f)} · ${e(k.n)}${k.p?" · <b>"+e(k.p)+"</b>":""}`).join("<br>"))}</div>`;
  const pg=F.length?`<div class="ofvw">${F.map((f,i)=>{const pdf=f.mime==="application/pdf";return`<div class="ofpg"><div class="ofpt">${F.length>1?"Página "+(i+1)+" de "+F.length+" · ":""}${e(f.nome||"arquivo")} · <a href="#" data-act="ccb" data-id="${e(c.id)}|${i}">Baixar</a>${pdf?` · <a href="#" data-act="cco" data-id="${e(c.id)}|${i}">Abrir PDF completo</a>`:""}</div>${pdf&&!f.thumb?'<div class="ofe">PDF sem miniatura. Use os links acima.</div>':`<img data-full="${e(pdf?f.thumb:f.file)}" alt="">`}</div>`}).join("")}</div>`:`<div class="ofe" style="min-height:90px;border-radius:10px">Ainda sem o escaneado assinado.</div>`;
- const ft=`${ext?"":`<button type="button" data-act="pcc" data-id="${e(c.id)}">🖨 Imprimir</button>`}<button type="button" data-act="acc" data-id="${e(c.id)}">${F.length?"Trocar escaneado":"⬆ Anexar assinado"}</button><button type="button" data-act="ecc" data-id="${e(c.id)}">Editar</button>`;
+ const ft=`${ext?"":`<button type="button" data-act="pcc" data-id="${e(c.id)}">🖨 Imprimir</button>`}<button type="button" data-act="acc" data-id="${e(c.id)}">${F.length?"+ Adicionar páginas":"⬆ Anexar assinado"}</button><button type="button" data-act="ecc" data-id="${e(c.id)}">Editar</button>`;
  modal("Termo do cartão – "+e(c.mnome),det+pg,null,{nosave:1,xl:1,foot:ft});hidrataFull()}
 function cartaoPrint(t){if(!t)return;if(!t.impr&&CAN){t.impr=hoje();save();if(ui.v==="termos")cartaoFill()}const x=v=>e(v||""),cd=t.cards||[],Fm="Bamex";
  const dd=(t.data||"").split("-"),dl=dd.length===3?`${dd[2]}/${dd[1]}/${dd[0]}`:"______/______/_______",L=h=>`<ul class="bl"><li class="j">${h}</li></ul>`;
@@ -1464,9 +1469,12 @@ const TLOGO="assets/termo-logo.jpg",TIMB="data:image/jpeg;base64,/9j/4AAQSkZJRgA
 const LOGO="assets/logo.jpg";
 let IDB=null,FW=null;const MEM={};
 function idb(){return IDB||(IDB=new Promise(res=>{try{const r=indexedDB.open("dmf_fotos",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(x){res(null)}}))}
-async function fput(id,data){MEM[id]=data;const r=await FB().upload(id,d2b(data),{upsert:true,contentType:data.slice(5,data.indexOf(";"))||"application/octet-stream"});if(r.error)throw r.error}
-const FPR={};function fget(id){if(!id)return Promise.resolve("");if(MEM[id])return Promise.resolve(MEM[id]);return FPR[id]||(FPR[id]=(async()=>{try{const r=await FB().download(id);if(r.error||!r.data)return"";const d=await rdURL(r.data);MEM[id]=d;return d}catch(x){return""}finally{delete FPR[id]}})())}
-async function fdel(id){if(!id)return;delete MEM[id];try{await FB().remove([id])}catch(x){}}
+async function fput(id,data){MEM[id]=data;cPut(id,data);const r=await FB().upload(id,d2b(data),{upsert:true,contentType:data.slice(5,data.indexOf(";"))||"application/octet-stream"});if(r.error)throw r.error}
+const cGet=async id=>{try{const db=await idb();if(!db)return"";return await new Promise(ok=>{const q=db.transaction("f").objectStore("f").get(id);q.onsuccess=()=>ok(typeof q.result==="string"?q.result:"");q.onerror=()=>ok("")})}catch(x){return""}};
+const cPut=async(id,d)=>{try{const db=await idb();if(db)db.transaction("f","readwrite").objectStore("f").put(d,id)}catch(x){}};
+const cDel=async id=>{try{const db=await idb();if(db)db.transaction("f","readwrite").objectStore("f").delete(id)}catch(x){}};
+const FPR={};function fget(id){if(!id)return Promise.resolve("");if(MEM[id])return Promise.resolve(MEM[id]);return FPR[id]||(FPR[id]=(async()=>{try{const c=await cGet(id);if(c){MEM[id]=c;return c}const r=await FB().download(id);if(r.error||!r.data)return"";const d=await rdURL(r.data);MEM[id]=d;cPut(id,d);return d}catch(x){return""}finally{delete FPR[id]}})())}
+async function fdel(id){if(!id)return;delete MEM[id];cDel(id);try{await FB().remove([id])}catch(x){}}
 function shrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1400,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.72))};im.onerror=()=>{URL.revokeObjectURL(u);ko()};im.src=u})}
 const MAXF=10,IDX=Array.from({length:MAXF},(_,i)=>i);
 const fotoSlots=o=>{const L=o.fotos||[];if(L.length&&L[0]&&L[0].id)return IDX.map(i=>({leg:L[i]?L[i].leg:"",antes:L[i]?L[i].id:"",depois:""}));return IDX.map(i=>Object.assign({leg:"",antes:"",depois:""},L[i]||{}))};
@@ -1683,7 +1691,7 @@ const ACT={...ACT2,close:closeM,leg:()=>modal("Legenda dos status",legHtml(),nul
  do:id=>ask("Excluir esta OS? A numeração das próximas OS não será alterada, exceto se for a última.",()=>{const o=S.os.find(x=>x.id===id);fotoSlots(o).forEach(sl=>{fdel(sl.antes);fdel(sl.depois)});S.termos.forEach(t=>{if(t.osNum===o.num)t.osNum=""});S.os=S.os.filter(x=>x.id!==id);save();render()}),
  nv:()=>frotaForm(),ev:p=>frotaForm(S.frota.find(f=>f.placa===p)),dvv:p=>ask("Excluir o veículo "+e(p)+" do cadastro?",()=>{S.frota=S.frota.filter(f=>f.placa!==p);save();render()}),
  nc:()=>credForm(),ec:i=>credForm(S.cred[+i]),dc:i=>ask("Excluir este credenciado?",()=>{S.cred.splice(+i,1);save();render()}),
- bk:async()=>{S.ultBk=hoje();save();const F={};for(const sl of[...S.os.flatMap(fotoSlots),...(S.antes||[]).flatMap(a=>a.fotos||[])])for(const k of["antes","depois"])if(sl[k]){const d=await fget(sl[k]);if(d)F[sl[k]]=d}for(const id of ofFileIds()){const d=await fget(id);if(d)F[id]=d}baixar("backup-dmf-"+hoje()+".json",JSON.stringify(Object.assign({},S,{_fotos:F})));toast("Dados exportados: "+S.os.length+" OS, "+S.termos.length+" termos, "+S.frota.length+" veículos"+(Object.keys(F).length?" e "+Object.keys(F).length+" foto(s).":"."));render()},
+ bk:async()=>{S.ultBk=hoje();save();const F=await bkFotos();baixar("backup-dmf-"+hoje()+".json",JSON.stringify(Object.assign({},S,{_fotos:F})));toast("Dados exportados: "+S.os.length+" OS, "+S.termos.length+" termos, "+S.frota.length+" veículos"+(Object.keys(F).length?" e "+Object.keys(F).length+" foto(s).":"."));render()},
  fo:id=>fotosForm(id),op:id=>osPrint(id),hist:p=>hist(p),phist:p=>histPrint(p),fdel:q=>{const[i,k]=q.split("|"),sl=FW.sl[+i],id=sl[k];if(FW.nova[id])delete FW.nova[id];else FW.rem.push(id);sl[k]="";phRender()},
  csvp:()=>{const L=S.os.filter(o=>PPER(o)&&PCRED(o)&&(!ui.f2||(veic(o.placa)||{}).sec===ui.f2));baixar("painel-os-"+hoje()+".csv",csv(["Nº OS","Abertura","Placa","Prefixo","Secretaria","Credenciado","Tipo","Situação","Dias","Valor NF","Total aplicado","Gasto considerado"],L.map(o=>{const v=veic(o.placa)||{};return[o.num,fd(o.abertura),o.placa,v.prefixo,v.sec,o.cred,o.tipo,stat(o)[0],dias(o),o.vNf,tot(o).apl,gasto(o)]})))},rs:()=>$("#fi").click(),
  rz:()=>ask("Substituir TODOS os dados atuais pelos da planilha original? Termos e OS lançados aqui serão perdidos.",()=>{S=fresh();save();render();toast("Dados restaurados.")}),
@@ -1794,7 +1802,7 @@ async function bkList(){const d=await bdb();if(!d)return null;return new Promise
 async function bkPut(meta,json){const d=await bdb();if(!d)throw new Error("sem IndexedDB");return new Promise((ok,ko)=>{const tx=d.transaction(["meta","data"],"readwrite");tx.objectStore("meta").put(meta);tx.objectStore("data").put({id:meta.id,json});tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>ko(tx.error||new Error("falha ao gravar"))})}
 async function bkGet(id){const d=await bdb();if(!d)return"";return new Promise(ok=>{try{const q=d.transaction("data").objectStore("data").get(id);q.onsuccess=()=>ok(q.result?q.result.json:"");q.onerror=()=>ok("")}catch(x){ok("")}})}
 async function bkDel(id){const d=await bdb();if(!d)return;return new Promise(ok=>{const tx=d.transaction(["meta","data"],"readwrite");tx.objectStore("meta").delete(id);tx.objectStore("data").delete(id);tx.oncomplete=tx.onerror=tx.onabort=()=>ok()})}
-async function bkSnap(auto){const F={};for(const sl of[...S.os.flatMap(fotoSlots),...(S.antes||[]).flatMap(a=>a.fotos||[])])for(const k of["antes","depois"])if(sl[k]){const d=await fget(sl[k]);if(d)F[sl[k]]=d}for(const id of ofFileIds()){const d=await fget(id);if(d)F[id]=d}
+async function bkSnap(auto){const F=await bkFotos();
  const json=JSON.stringify(Object.assign({},S,{_fotos:F})),ts=new Date().toISOString(),meta={id:ts.replace(/[^0-9]/g,"").slice(0,17),ts,dia:hoje(),mes:hoje().slice(0,7),auto:!!auto,os:S.os.length,frota:S.frota.length,termos:S.termos.length,antes:(S.antes||[]).length,fotos:Object.keys(F).length,bytes:json.length};
  await bkPut(meta,json);return meta}
 async function bkAuto(){try{const m=hoje().slice(0,7);if(S.bkAutoMes===m)return;const L=await bkList();if(L===null)return;
@@ -1851,7 +1859,8 @@ const mesNome=k=>k?MESX[+k.slice(5,7)-1]+" de "+k.slice(0,4):"Sem data";
 const ofList=k=>(S.ofic=S.ofic||[]).filter(r=>r.kind===k);
 const ofFiles=r=>r.files||(r.file?[{file:r.file,thumb:r.thumb,mime:r.mime,nome:r.nome}]:[]);
 const ofFileIds=()=>[...(S.ofic||[]),...(S.cartoes||[])].flatMap(r=>(r.files||(r.file?ofFiles(r):[])).flatMap(f=>[f.file,f.thumb].filter(Boolean)));
-async function hidrataFull(){for(const im of document.querySelectorAll("img[data-full]")){const d=await fget(im.dataset.full);if(d)im.src=d}}
+async function emLote(L,fn,n=6){let i=0;await Promise.all(Array.from({length:Math.min(n,L.length)},async()=>{while(i<L.length)await fn(L[i++])}))}
+async function hidrataFull(){await emLote([...document.querySelectorAll("img[data-full]")],async im=>{const d=await fget(im.dataset.full);if(d)im.src=d})}
 const d2b=u=>{const[h,b]=u.split(","),m=h.match(/:(.*?);/)[1],s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m})};
 const rdURL=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
 const imgFrom=u=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=u});
@@ -1860,8 +1869,11 @@ let PDFJS=null;const PU="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/
 async function pdfLib(){if(PDFJS)return PDFJS;await new Promise((ok,ko)=>{const s=document.createElement("script");s.src=PU+"pdf.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)});const L=window.pdfjsLib;try{const tx=await(await fetch(PU+"pdf.worker.min.js")).text();L.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([tx],{type:"text/javascript"}))}catch(x){L.GlobalWorkerOptions.workerSrc=PU+"pdf.worker.min.js"}return PDFJS=L}
 async function pdfThumb(u){const L=await pdfLib(),doc=await L.getDocument({data:await d2b(u).arrayBuffer()}).promise,pg=await doc.getPage(1),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:900/v0.width}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;return c.toDataURL("image/jpeg",.78)}
 async function ofProc(f){if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){const data=await rdURL(f);let thumb="";try{thumb=await pdfThumb(data)}catch(x){}return{data,thumb,mime:"application/pdf"}}
- const u=await rdURL(f),im=await imgFrom(u);return{data:scaleImg(im,1800,.82),thumb:scaleImg(im,700,.75),mime:"image/jpeg"}}
-async function hidrata(){for(const im of document.querySelectorAll("img[data-fid]")){const d=await fget(im.dataset.fid);if(d)im.src=d;else im.replaceWith(Object.assign(document.createElement("div"),{className:"ofe",textContent:"Arquivo não encontrado neste navegador"}))}}
+ const u=await rdURL(f),im=await imgFrom(u);return{data:scaleImg(im,1600,.76),thumb:scaleImg(im,520,.7),mime:"image/jpeg"}}
+async function bkFotos(){const ids=[];for(const sl of[...S.os.flatMap(fotoSlots),...(S.antes||[]).flatMap(a=>a.fotos||[])])for(const k of["antes","depois"])if(sl[k])ids.push(sl[k]);ids.push(...ofFileIds());const L=[...new Set(ids)],F={};await emLote(L,async id=>{const d=await fget(id);if(d)F[id]=d});const O={};for(const id of L)if(F[id])O[id]=F[id];return O}
+const hidUma=async im=>{const d=await fget(im.dataset.fid);if(d)im.src=d;else im.replaceWith(Object.assign(document.createElement("div"),{className:"ofe",textContent:"Arquivo não encontrado"}))};
+let HIO=null;
+async function hidrata(){const L=[...document.querySelectorAll("img[data-fid]")];if(!("IntersectionObserver" in window))return emLote(L,hidUma);if(HIO)HIO.disconnect();HIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){HIO.unobserve(en.target);hidUma(en.target)}}),{rootMargin:"600px 0px"});L.forEach(im=>HIO.observe(im))}
 const ofTit={emp:"requerimento",env:"ofício enviado",rec:"ofício recebido"};
 VIEWS.oficios=()=>{const k=ui.otab||"emp",tabs="",
  sub={emp:"Um requerimento por secretaria em cada mês. Anexe o arquivo assinado que a secretaria devolveu e marque como assinado.",env:"Ofícios que a DMF enviou. Anexe a foto ou o PDF para consultar depois.",rec:"Ofícios que a DMF recebeu. Anexe a foto ou o PDF para consultar depois."}[k];
@@ -2018,7 +2030,7 @@ async function push(){if(PUSHING){PT=setTimeout(push,400);return}if(!PEND)return
   SV=r.data[0].version;BASE=JSON.parse(snap);setSt("Salvo ✓ "+agora())}
  catch(x){PEND=true;setSt("Sem conexão. Tentando de novo…");setTimeout(push,5000)}
  finally{PUSHING=false}}
-async function loadState(){const r=await sb.from("app_state").select("data,version").eq("id",1).maybeSingle();if(r.error)throw r.error;if(r.data){SV=r.data.version;BASE=JSON.parse(JSON.stringify(r.data.data));init(r.data.data)}else{SV=0;init(null)}}
+async function loadState(pr){const r=pr?await pr:await sb.from("app_state").select("data,version").eq("id",1).maybeSingle();if(r.error)throw r.error;if(r.data){SV=r.data.version;BASE=JSON.parse(JSON.stringify(r.data.data));init(r.data.data)}else{SV=0;init(null)}}
 async function loadProfiles(){const r=await sb.from("profiles").select("*").order("criado_em",{ascending:false});if(!r.error)ADM=r.data||[];return!r.error}
 async function setCargo(id,c){if(ME&&id===ME.id)return toast("Você não pode mudar o seu próprio cargo.");const r=await sb.from("profiles").update({cargo:c}).eq("id",id).select();toast(r.error?(r.error.message||"Não consegui salvar o cargo."):!r.data.length?"Não consegui salvar o cargo.":"Cargo atualizado.");await loadProfiles();render()}
 HI["Administração"]="admin";ICO.admin='<path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6zM9 12l2 2 4-4"/>';
@@ -2037,7 +2049,7 @@ document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.datase
 const msgErro=x=>{const m=(x&&x.message)||"";return/Invalid login/i.test(m)?"E-mail ou senha incorretos.":/not confirmed/i.test(m)?"Confirme o e-mail antes de entrar (veja a caixa de entrada e o spam).":/already registered/i.test(m)?"Esse e-mail já tem conta. Use a aba Entrar.":/rate limit|too many/i.test(m)?"Muitas tentativas. Aguarde alguns minutos.":/password/i.test(m)?"A senha precisa ter pelo menos 6 caracteres.":"Erro: "+m};
 const DMFI='<path d="M30.5 13.2a1.6 1.6 0 0 0 0 2.3l2.5 2.5a1.6 1.6 0 0 0 2.3 0l5.2-5.2a9.4 9.4 0 0 1-12.4 12.4L17.2 36.1a3.3 3.3 0 0 1-4.7-4.7l10.9-10.9A9.4 9.4 0 0 1 35.8 8.1z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 41.5a15 15 0 0 0 14.5-14.5" fill="none" stroke="#f5c400" stroke-width="3.2" stroke-linecap="round"/>';
 const DMFM=(n,c)=>`<svg class="${c||""}" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#138a3e"/>${DMFI}</svg>`;
-function cardAuth(inner){$("#app").innerHTML=`<div class="au2"><section class="aub"><div class="aubi">${DMFM(72,"aulg")}<p class="aun">DMF</p><p class="aut2">Controle de manutenção da frota</p><p class="aud">Ordens de serviço, peças, termos, ofícios e abastecimento da frota municipal em um só lugar.</p></div><div class="aup"><span class="aupl"><img src="${LOGO}" alt="Prefeitura Municipal de Caaporã"></span><span>Diretoria de Manutenção da Frota<br>Prefeitura Municipal de Caaporã/PB</span></div></section><section class="auw"><div class="aucd">${inner}</div></section></div>`}
+function cardAuth(inner){bootFim();$("#app").innerHTML=`<div class="au2"><section class="aub"><div class="aubi">${DMFM(72,"aulg")}<p class="aun">DMF</p><p class="aut2">Controle de manutenção da frota</p><p class="aud">Ordens de serviço, peças, termos, ofícios e abastecimento da frota municipal em um só lugar.</p></div><div class="aup"><span class="aupl"><img src="${LOGO}" alt="Prefeitura Municipal de Caaporã"></span><span>Diretoria de Manutenção da Frota<br>Prefeitura Municipal de Caaporã/PB</span></div></section><section class="auw"><div class="aucd">${inner}</div></section></div>`}
 const EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function authScreen(msg,mode){let L=(mode||"in")==="in";
  cardAuth(`<div class="aumk">${DMFM(40)}<b>DMF</b></div><h1 id="auh">${L?"Entrar":"Criar conta"}</h1><p class="mut aush" id="aush">${L?"Use o e-mail e a senha da sua conta.":"Preencha seus dados. O administrador libera o acesso depois."}</p>
@@ -2077,14 +2089,14 @@ function authScreen(msg,mode){let L=(mode||"in")==="in";
  (L?fe.email:fe.nome).focus()}
 function pendScreen(){cardAuth(`<p style="margin:18px 0 6px"><b>Cadastro recebido ✓</b></p><p class="mut" style="font-size:13.5px">Olá, ${e(PROF&&PROF.nome||ME.email)}. O administrador foi avisado e vai liberar o seu acesso. Volte aqui depois e clique em “Verificar de novo”.</p><div class="bar" style="justify-content:center;margin:14px 0 0"><button class="p" id="aur">Verificar de novo</button><button id="aus2">Sair</button></div>`);$("#aur").onclick=()=>enter(ME);$("#aus2").onclick=()=>sb.auth.signOut()}
 function newPassScreen(){cardAuth(`<form id="auf" style="margin-top:16px"><label class="f"><span>Nova senha</span><input name="senha" type="password" required minlength="6" autocomplete="new-password"></label><button class="p" type="submit">Salvar nova senha</button></form><div id="aum" class="aum"></div>`);$("#auf").onsubmit=async ev=>{ev.preventDefault();const r=await sb.auth.updateUser({password:ev.target.elements.senha.value});if(r.error)$("#aum").textContent=msgErro(r.error);else{history.replaceState(null,"",location.pathname);const s=await sb.auth.getSession();enter(s.data.session.user)}}}
-async function enter(u){ME=u;const r=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();
+async function enter(u){ME=u;bootMsg("Carregando os dados…");const stP=sb.from("app_state").select("data,version").eq("id",1).maybeSingle().then(x=>x,x=>({error:x}));const r=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();
  if(r.error||!r.data){PROF=null;cardAuth('<p class="mut" style="margin:18px 0">Não encontrei o seu cadastro. Saia e tente criar a conta de novo, ou fale com o administrador.</p><button id="aus2">Sair</button>');$("#aus2").onclick=()=>sb.auth.signOut();return}
  PROF=r.data;if(PROF.cargo==="pendente"){pendScreen();return}
  CAN=ROLE()!=="consulta";document.body.classList.toggle("ro",!CAN);
- try{await loadState()}catch(x){cardAuth('<p class="mut" style="margin:18px 0">Não consegui carregar os dados. Verifique a internet e recarregue a página.</p>');return}
- if(ROLE()==="admin")await loadProfiles();
+ try{await loadState(stP)}catch(x){cardAuth('<p class="mut" style="margin:18px 0">Não consegui carregar os dados. Verifique a internet e recarregue a página.</p>');return}
+ if(ROLE()==="admin")loadProfiles().then(()=>{if(ui.v==="admin"&&!mo())render()});
  if(SV===0&&CAN)save();
- sb.rpc("registrar_acesso");setSt("Conectado ao banco");route();startPoll();if(PROF&&(ROLE()==="admin"||ROLE()==="operador"))bkAuto()}
+ sb.rpc("registrar_acesso");setSt("Conectado ao banco");route();bootFim();startPoll();if(PROF&&(ROLE()==="admin"||ROLE()==="operador"))bkAuto()}
 /* 4d: sincronização leve.
    - A cada ciclo só pergunta o número da versão (alguns bytes). Os dados completos só descem quando outra pessoa salvou algo.
    - Ritmo: 30 s com a tela em uso, 2 min parado há mais de 5 min, nada com a aba escondida. Ao voltar para a aba, confere na hora.
@@ -2108,7 +2120,7 @@ async function boot(){if(!window.supabase){cardAuth('<p class="mut" style="margi
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
  sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"dmf-login",storage:window.localStorage}});
  sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"){ME=PROF=null;CAN=false;authScreen()}});
- const{data}=await sb.auth.getSession();
+ bootMsg("Conectando…");const{data}=await sb.auth.getSession();
  if(!data.session){authScreen();return}
  if(REC){newPassScreen();return}
  await enter(data.session.user)}
